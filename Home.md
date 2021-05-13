@@ -3,7 +3,7 @@
 ## State management
 
 State management in twake mobile is currently
-implemented using [[https://bloclibrary.dev/|BLoC]] pattern.  
+implemented using [BLoC](https://bloclibrary.dev/) pattern.  
 
 The list of different BLoCs, currently used:
 1. [[Account BLoC]] (cubit) - manages user account (possible merge with [[Profile BLoC]])
