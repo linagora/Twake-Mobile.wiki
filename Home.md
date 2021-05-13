@@ -5,7 +5,7 @@
 State management in twake mobile is currently
 implemented using [BLoC](https://bloclibrary.dev/) pattern.  
 
-The list of different BLoCs, currently used:
+**The list of different BLoCs, currently used:**
 1. [[Account BLoC]] (cubit) - manages user account (possible merge with [[Profile BLoC]])
 2. [[Add Channel BLoC]] - manages state of the screen when adding a new channel (possible merge with [[Channels BLoC]])
 3. [[Add Workspace BLoC]] (cubit) - manages screen state when adding a new workspace (possible merge with [[Workspaces BLoC]])
@@ -30,4 +30,24 @@ The list of different BLoCs, currently used:
 22. [[Threads BLoC]] - same as [[Messages BLoC]], but for thread messages
 23. [[User BLoC]] - manages the state of individual user, holds almost no value, and may be removed
 24. [[Workspaces BLoC]] - manages the list of workspaces in chosen company
+
+
+New state management is proposed to rewritten entirely using Cubits, thus eliminating the need to event sourcing, and removes some boilerplate.
+
+**List of Cubits in proposed state management:**
+| Cubit          | Dependends on              | Description                                  |
+|----------------|----------------------------|----------------------------------------------|
+| Syncronization | -                          | [Syncronization Cubit](Notifications Cubit)  |
+| Authentication | _                          | [Authentication Cubit](Authentication Cubit) |
+| Account        | _                          | [Account Cubit](Account Cubit)               |
+| Companies      | Syncronization             | [Companies Cubit](Companies Cubit)           |
+| Workspaces     | Syncronization, Companies  | [Workspaces Cubit](Workspaces Cubit)         |
+| Channels       | Syncronization, Workspaces | [Channels Cubit](Channels Cubit)             |
+| Messages       | Syncronization, Channels   | [Channels Cubit](Channels Cubit)             |
+| Threads        | Syncronization, Messages   | [Threads Cubit](Threads Cubit)               |
+| Globals        | _                          | [Globals Cubit](Globals Cubit)               |
+| File Upload    | _                          | [File Upload Cubit](File Upload Cubit)       |
+| Mentions       | _                          | [Mentions Cubit](Mentions Cubit)             |
+| Navigator      | Syncronization             | [Navigator Cubit](Navigator Cubit)           |
+
 
