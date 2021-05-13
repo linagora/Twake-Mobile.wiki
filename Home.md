@@ -8,7 +8,7 @@ implemented using [BLoC](https://bloclibrary.dev/) pattern.
 The list of different BLoCs, currently used:
 1. [[Account BLoC]] (cubit) - manages user account (possible merge with [[Profile BLoC]])
 2. [[Add Channel BLoC]] - manages state of the screen when adding a new channel (possible merge with [[Channels BLoC]])
-3. [[Add Workspace BLoC]] (cubit) - manages state when adding a new workspace (possible merge with [[Workspaces BLoC]])
+3. [[Add Workspace BLoC]] (cubit) - manages screen state when adding a new workspace (possible merge with [[Workspaces BLoC]])
 4. [[Auth BLoC]] - manages user authentication and JWTokens
 5. [[Channels BLoC]] - manages fetching the list of user's channels in given workspace
 6. [[Companies BLoC]] - manages fetching the list of user's companies (user may be a member of multiple companies)
