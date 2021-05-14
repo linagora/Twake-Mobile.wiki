@@ -32,7 +32,7 @@ implemented using [BLoC](https://bloclibrary.dev/) pattern.
 24. [[Workspaces BLoC]] - manages the list of workspaces in chosen company
 
 
-New state management is proposed to rewritten entirely using Cubits, thus eliminating the need to event sourcing, and removes some boilerplate.
+New state management is proposed to be rewritten entirely using Cubits, thus eliminating the need to event sourcing, and removes some boilerplate.
 
 **List of Cubits in proposed state management:**
 | Cubit           | Dependends on                        | Description               |
