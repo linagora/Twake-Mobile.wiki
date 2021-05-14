@@ -35,19 +35,19 @@ implemented using [BLoC](https://bloclibrary.dev/) pattern.
 New state management is proposed to rewritten entirely using Cubits, thus eliminating the need to event sourcing, and removes some boilerplate.
 
 **List of Cubits in proposed state management:**
-| Cubit           | Dependends on               | Description                                  |
-|-----------------|-----------------------------|----------------------------------------------|
-| Synchronization | -                           | [Synchronization Cubit](Notifications Cubit) |
-| Authentication  | _                           | [Authentication Cubit](Authentication Cubit) |
-| Account         | _                           | [Account Cubit](Account Cubit)               |
-| Companies       | Synchronization             | [Companies Cubit](Companies Cubit)           |
-| Workspaces      | Synchronization, Companies  | [Workspaces Cubit](Workspaces Cubit)         |
-| Channels        | Synchronization, Workspaces | [Channels Cubit](Channels Cubit)             |
-| Messages        | Synchronization, Channels   | [Channels Cubit](Channels Cubit)             |
-| Threads         | Synchronization, Messages   | [Threads Cubit](Threads Cubit)               |
-| Globals         | _                           | [Globals Cubit](Globals Cubit)               |
-| File Upload     | _                           | [File Upload Cubit](File Upload Cubit)       |
-| Mentions        | _                           | [Mentions Cubit](Mentions Cubit)             |
-| Navigator       | Synchronization             | [Navigator Cubit](Navigator Cubit)           |
+| Cubit           | Dependends on               | Description                            |
+|-----------------|-----------------------------|----------------------------------------|
+| Synchronization | -                           | [[Synchronization Cubit]]              |
+| Authentication  | _                           | [[Authentication Cubit]]               |
+| Account         | _                           | [[Account Cubit]]                      |
+| Companies       | Synchronization             | [[Companies Cubit]]                    |
+| Workspaces      | Synchronization, Companies  | [[Workspaces Cubit]]                   |
+| Channels        | Synchronization, Workspaces | [[Channels Cubit]]                     |
+| Messages        | Synchronization, Channels   | [[Channels Cubit]]                     |
+| Threads         | Synchronization, Messages   | [[Threads Cubit]]                      |
+| Globals         | _                           | [[Globals Cubit]]                      |
+| File Upload     | _                           | [[File Upload Cubit]]                  |
+| Mentions        | _                           | [[Mentions Cubit]]                     |
+| Navigator       | Synchronization             | [[Navigator Cubit]]                    |
 
 
