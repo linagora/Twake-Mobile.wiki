@@ -15,7 +15,7 @@ Twake uses two types of events, that are broadcasted to subscribers:
 Also each event/resource can have different actions. **Examples**:
 
 _Thread message was created:_
-```json
+```
 {
     name: previous::channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9/messages/updates, 
     data: {
@@ -28,7 +28,7 @@ _Thread message was created:_
 ```
 
 _Channel message was created:_
-```json
+```
 {
     name: previous::channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9/messages/updates, 
     data: {
@@ -41,7 +41,7 @@ _Channel message was created:_
 ```
 
 _Channel message was edited:_
-```json
+```
 {
     name: previous::channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9/messages/updates, 
     data: {
@@ -54,7 +54,7 @@ _Channel message was edited:_
 ```
 
 _Channel message was removed:_
-```json
+```
 {
     name: previous::channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9/messages/updates, 
     data: {
@@ -67,7 +67,7 @@ _Channel message was removed:_
 ```
 
 _Channel had some activity:_
-```json
+```
 {
     action: updated, 
     room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=public, 
@@ -89,7 +89,7 @@ _Channel had some activity:_
 ```
  
 _Channel was created in workspace:_
-```json
+```
 {
     action: saved, 
     room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=public, 
@@ -116,7 +116,7 @@ _Channel was created in workspace:_
 ```
 
 _Channel memeber was added:_
-```json
+```
 {
     action: saved, 
     room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=private&user=5268fa80-19d2-11eb-b774-0242ac120004
@@ -141,7 +141,7 @@ _Channel memeber was added:_
 ```
 
 _Member was removed from channel:_
-```json
+```
 {
     action: deleted, 
     room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=private&user=5268fa80-19d2-11eb-b774-0242ac120004, 
@@ -157,7 +157,7 @@ _Member was removed from channel:_
 ```
 
 _Channel was deleted:_
-```json
+```
 {
     action: deleted, 
     room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=public, 
