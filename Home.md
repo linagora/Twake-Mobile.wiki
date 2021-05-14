@@ -43,7 +43,7 @@ New state management is proposed to rewritten entirely using Cubits, thus elimin
 | Companies       | Synchronization             | [[Companies Cubit]]                    |
 | Workspaces      | Synchronization, Companies  | [[Workspaces Cubit]]                   |
 | Channels        | Synchronization, Workspaces | [[Channels Cubit]]                     |
-| Messages        | Synchronization, Channels   | [[Channels Cubit]]                     |
+| Messages        | Synchronization, Channels   | [[Messages Cubit]]                     |
 | Threads         | Synchronization, Messages   | [[Threads Cubit]]                      |
 | Globals         | _                           | [[Globals Cubit]]                      |
 | File Upload     | _                           | [[File Upload Cubit]]                  |
