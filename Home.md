@@ -37,18 +37,18 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 **List of Cubits in proposed state management:**
 | Cubit           | Dependends on                        | Description               |
 |-----------------|--------------------------------------|---------------------------|
-| Synchronization | -                                    | [[Synchronization Cubit]] |
+| Synchronization | _                                    | [[Synchronization Cubit]] |
 | Authentication  | _                                    | [[Authentication Cubit]]  |
-| Account         | Globals                              | [[Account Cubit]]         |
-| Companies       | Globals, Synchronization             | [[Companies Cubit]]       |
-| Workspaces      | Globals, Synchronization, Companies  | [[Workspaces Cubit]]      |
-| Channels        | Globals, Synchronization, Workspaces | [[Channels Cubit]]        |
-| Messages        | Globals, Synchronization, Channels   | [[Messages Cubit]]        |
+| Account         | _                                    | [[Account Cubit]]         |
+| Companies       | Synchronization                      | [[Companies Cubit]]       |
+| Workspaces      | Synchronization, Companies           | [[Workspaces Cubit]]      |
+| Channels        | Synchronization, Workspaces          | [[Channels Cubit]]        |
+| Messages        | Synchronization, Channels            | [[Messages Cubit]]        |
 | Threads         | Synchronization, Messages            | [[Threads Cubit]]         |
-| Globals         | _                                    | [[Globals Cubit]]         |
 | File Upload     | _                                    | [[File Upload Cubit]]     |
 | Mentions        | _                                    | [[Mentions Cubit]]        |
 | Navigator       | Synchronization                      | [[Navigator Cubit]]       |
+| Badges          | _                                    | [[Badges Cubit]]          |
 
 **List of proposed models to hold data:**
 | Model            | Used by cubits                                                               |
@@ -58,7 +58,7 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | [[Workspace]]    | [[Workspaces Cubit]]                                                         |
 | [[Channel]]      | [[Channels Cubit]]                                                           |
 | [[Message]]      | [[Messages Cubit]], [[Threads Cubit]]                                        |
-| [[Globals]]      | [[Globals Cubit]]                                                            |
+| [[Globals]]      | Globally accessible                                                          |
 | [[File]]         | [[File Upload Cubit]]                                                        |
 
 
@@ -67,3 +67,18 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 1. Create model classes for repository, repository should not contain POJO data (flutter_bloc also has RepositoryProvider FYI, maybe we can use this).
 2. We can use [GetX](https://pub.dev/packages/get)library. It will be very useful for us in the future for theme switching, localization, navigation, dependency injection (useful for writing unit test also), observable mechanism, caching … But the disadvantage is the app size will increase cause its a large library
 
+
+## Twake Mobile refactoring timeline:
+1. Data models implementation 
+2. Rewrite of database interaction layer
+3. Authentication Cubit
+4. Account Cubit
+5. Companies Cubit
+6. Workspaces Cubit
+7. Channels Cubit
+8. Messages Cubit
+9. Synchronization Cubit
+10. Navigator Cubit
+11. Badges Cubit
+12. File Upload Cubit
+13. Mentions Cubit
