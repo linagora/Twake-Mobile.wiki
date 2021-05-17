@@ -50,8 +50,20 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | Mentions        | _                                    | [[Mentions Cubit]]        |
 | Navigator       | Synchronization                      | [[Navigator Cubit]]       |
 
+**List of proposed models to hold data:**
+| Model            | Used by cubits                                                               |
+|------------------|------------------------------------------------------------------------------|
+| [[User Account]] | [[Account Cubit]], [[Messages Cubit]], [[Threads Cubit]], [[Mentions Cubit]] |
+| [[Company]]      | [[Companies Cubit]]                                                          |
+| [[Workspace]]    | [[Workspaces Cubit]]                                                         |
+| [[Channel]]      | [[Channels Cubit]]                                                           |
+| [[Message]]      | [[Messages Cubit]], [[Threads Cubit]]                                        |
+| [[Globals]]      | [[Globals Cubit]]                                                            |
+| [[File]]         | [[File Upload Cubit]]                                                        |
+
 
 ## Twake architecture improvement
 
 1. Create model classes for repository, repository should not contain POJO data (flutter_bloc also has RepositoryProvider FYI, maybe we can use this).
 2. We can use [GetX](https://pub.dev/packages/get)library. It will be very useful for us in the future for theme switching, localization, navigation, dependency injection (useful for writing unit test also), observable mechanism, caching … But the disadvantage is the app size will increase cause its a large library
+
