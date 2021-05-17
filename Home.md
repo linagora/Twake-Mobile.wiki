@@ -51,3 +51,7 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | Navigator       | Synchronization                      | [[Navigator Cubit]]       |
 
 
+## Twake architecture improvement
+
+1. Create model classes for repository, repository should not contain POJO data (flutter_bloc also has RepositoryProvider FYI, maybe we can use this).
+2. We can use [GetX](https://pub.dev/packages/get)library. It will be very useful for us in the future for theme switching, localization, navigation, dependency injection (useful for writing unit test also), observable mechanism, caching … But the disadvantage is the app size will increase cause its a large library
