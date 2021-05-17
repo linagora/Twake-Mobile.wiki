@@ -10,16 +10,18 @@ This class acts like big global variables storage, and keeps the following state
 8. Current user's ID
 
 **List of getters/setters in Globals model:**
-| Field name  | Field type | Field description                            | Nullable? |
-|-------------|------------|----------------------------------------------|-----------|
-| host        | String     | Selected HOST (e.g. https://chat.twake.app)  | false     |
-| companyId   | String     | Selected company id                          | true      |
-| workspaceId | String     | Selected workspace id                        | true      |
-| channelId   | String     | Selected channel id                          | true      |
-| threadId    | String     | Selected thread id                           | true      |
-| jwtoken     | String     | Current token to access the Twake API        | false     |
-| fcmtoken    | String     | Token obtained from Firebase Cloud Messaging | false     |
-| userId      | String     | Identifier of the logged in user             | false     |
+| Field name   | Field type | Field description                            | Nullable? |
+|--------------|------------|----------------------------------------------|-----------|
+| host         | String     | Selected HOST (e.g. https://chat.twake.app)  | false     |
+| companyId    | String     | Selected company id                          | true      |
+| workspaceId  | String     | Selected workspace id                        | true      |
+| channelsType | String     | direct or public/private (default)           | false     |
+| tabs         | String     | channels (default) or profile                | false     |
+| channelId    | String     | Selected channel id                          | true      |
+| threadId     | String     | Selected thread id                           | true      |
+| jwtoken      | String     | Current token to access the Twake API        | false     |
+| fcmtoken     | String     | Token obtained from Firebase Cloud Messaging | false     |
+| userId       | String     | Identifier of the logged in user             | false     |
 
 The model should be a globally accessable singleton. 
 The class instance should be initialized before everything else,
