@@ -1,13 +1,5 @@
 ## Models: Globals 
-This class acts like big global variables storage, and keeps the following state:
-1. 
-2. Selected company
-3. Selected workspace
-4. Selected channel/direct
-5. Selected thread
-6. Current JWToken (to be used by other services)
-7. Current Firebase Cloud Messaging Token
-8. Current user's ID
+This class acts like big global variables storage, and keeps the following state.
 
 **List of getters/setters in Globals model:**
 | Field name   | Field type | Field description                            | Nullable? |
