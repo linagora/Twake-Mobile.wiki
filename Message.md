@@ -12,8 +12,8 @@ Thus the same model is used for messages everywhere.
 | responsesCount   | int                | Number of responses to the message (only for channel level)                                    | false     |
 | userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | true      |
 | appId            | String             | Identifier of bot, who submitted the message, might be absent, if the message was sent by user | true      |
-| creationDate     | String             | Timestamp (in milliseconds), when the message was first submitted                              | false     |
-| modificationDate | String             | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate  | false     |
+| creationDate     | int                | Timestamp (in milliseconds), when the message was first submitted                              | false     |
+| modificationDate | int                | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate  | false     |
 | content          | [[MessageContent]] | The content of the message                                                                     | false     |
 | reactions        | List<[[Reaction]]> | Reactions received by the given message from users                                             | false     |
 | username         | String             | Username of the the user, who submitted the message                                            | false     |
@@ -32,3 +32,18 @@ _Note: either userId or appId should be present_
   
 
 TODO figure out how to remove appID
+
+_Note:_
+**hash** field is calulated as the sum properties of the following fields:
+- hashCode of id
+- hashCode of content.originalStr
+- sum of hashCodes of names of each reaction in reactions field
+- sum of count of each reaction in reactions field
+
+Example:
+```dart
+final hash = id.hashCode +
+    content.originalStr.hashCode +
+    reactions.fold(0, (acc, r) => acc + r.name.hashCode) +
+    reactions.fold(0, (acc, r) => acc + r.name.hashCode) +
+```
