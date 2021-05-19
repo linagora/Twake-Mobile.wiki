@@ -34,7 +34,7 @@ _Note: either userId or appId should be present_
 TODO figure out how to remove appID
 
 _Note:_
-**hash** field is calulated as the sum properties of the following fields:
+**hash** field is calulated as the sum of properties of the following fields:
 - hashCode of id
 - hashCode of content.originalStr
 - sum of hashCodes of names of each reaction in reactions field
