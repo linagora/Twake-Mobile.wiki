@@ -10,7 +10,7 @@ Thus the same model is used for messages everywhere.
 | threadId         | String             | Identifier of the parent thread (if any)                                                       | true      |
 | channelId        | String             | Identifier of the parent channel (public/private/direct)                                       | false     |
 | responsesCount   | int                | Number of responses to the message (only for channel level)                                    | false     |
-| userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | true      |
+| userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | false      |
 | creationDate     | int                | Timestamp (in milliseconds), when the message was first submitted                              | false     |
 | modificationDate | int                | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate  | false     |
 | content          | [[MessageContent]] | The content of the message                                                                     | false     |
