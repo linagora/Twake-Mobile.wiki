@@ -18,6 +18,7 @@ while direct channels belong to particular company
 | lastActivity   | int                   | Timestamp (in milliseconds), of when the last event occured in channel              | false     |
 | lastMessage    | [[MessageSummary]]    | The last message sent to channel                                                    | true      |
 | userLastAccess | int                   | Timestamp value (in milliseconds), when the user last accessed the given channel    | false     |
+| draft          | String                | Unsent string by user, autosaved for further use                                    | true      |
 | permissions    | <String>[]            | Permissions granted to app user to make changes in a given channel                  | false     |
 
 **List of getters in Channel model:**
