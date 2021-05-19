@@ -11,7 +11,6 @@ Thus the same model is used for messages everywhere.
 | channelId        | String             | Identifier of the parent channel (public/private/direct)                                       | false     |
 | responsesCount   | int                | Number of responses to the message (only for channel level)                                    | false     |
 | userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | true      |
-| appId            | String             | Identifier of bot, who submitted the message, might be absent, if the message was sent by user | true      |
 | creationDate     | int                | Timestamp (in milliseconds), when the message was first submitted                              | false     |
 | modificationDate | int                | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate  | false     |
 | content          | [[MessageContent]] | The content of the message                                                                     | false     |
@@ -30,9 +29,6 @@ _Note: either userId or appId should be present_
 | hash   | int    | Pseudo unique hashCode of the message. See the calculation formula below                       |
 | sender | String | Human readable string, either user's firstname + lastname or username (if firstname is absent) |
   
-
-TODO figure out how to remove appID
-
 _Note:_
 **hash** field is calulated as the sum of properties of the following fields:
 - hashCode of id
