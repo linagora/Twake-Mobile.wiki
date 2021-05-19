@@ -17,13 +17,14 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | Badges          | _                                    | [[Badges Cubit]]          |
 
 **List of proposed models to hold data:**
-| Model            | Used by cubits                                                               |
-|------------------|------------------------------------------------------------------------------|
-| [[User Account]] | [[Account Cubit]], [[Messages Cubit]], [[Threads Cubit]], [[Mentions Cubit]] |
-| [[Company]]      | [[Companies Cubit]]                                                          |
-| [[Workspace]]    | [[Workspaces Cubit]]                                                         |
-| [[Channel]]      | [[Channels Cubit]]                                                           |
-| [[Message]]      | [[Messages Cubit]], [[Threads Cubit]]                                        |
-| [[Globals]]      | Globally accessible                                                          |
-| [[File]]         | [[File Upload Cubit]]                                                        |
+| Model              | Used by cubits                                                                      |
+|--------------------|-------------------------------------------------------------------------------------|
+| [[Authentication]] | [[Authentication Cubit]]                                                            |
+| [[User Account]]   | [[Account Cubit]], [[Messages Cubit]], [[Threads Cubit]], [[Mentions Cubit]]        |
+| [[Company]]        | [[Companies Cubit]]                                                                 |
+| [[Workspace]]      | [[Workspaces Cubit]]                                                                |
+| [[Channel]]        | [[Channels Cubit]]                                                                  |
+| [[Message]]        | [[Messages Cubit]], [[Threads Cubit]]                                               |
+| [[Globals]]        | Globally accessible                                                                 |
+| [[File]]           | [[File Upload Cubit]]                                                               |
 
