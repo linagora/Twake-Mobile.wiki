@@ -6,8 +6,8 @@ The model contains all the information about user (any user, not just the app us
 |------------|------------|-------------------------------------------------------------------|-----------|
 | id         | String     | User's unique identifier                                          | false     |
 | email      | String     | User's registered email                                           | false     |
-| firstName  | String     | User's first name                                                 | true      |
-| lastName   | String     | User's last name                                                  | true      |
+| firstname  | String     | User's first name                                                 | true      |
+| lastname   | String     | User's last name                                                  | true      |
 | username   | String     | Username used in mentions                                         | false     |
 | thumbnail  | String     | Link to network resource from which user's avatar can be obtained | true      |
 | consoleId  | String     | User's identifier in Twake Console management system              | true      |

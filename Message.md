@@ -10,15 +10,14 @@ Thus the same model is used for messages everywhere.
 | threadId         | String             | Identifier of the parent thread (if any)                                                       | true      |
 | channelId        | String             | Identifier of the parent channel (public/private/direct)                                       | false     |
 | responsesCount   | int                | Number of responses to the message (only for channel level)                                    | false     |
-| userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | true      |
-| appId            | String             | Identifier of bot, who submitted the message, might be absent, if the message was sent by user | true      |
+| userId           | String             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot | false      |
 | creationDate     | int                | Timestamp (in milliseconds), when the message was first submitted                              | false     |
 | modificationDate | int                | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate  | false     |
 | content          | [[MessageContent]] | The content of the message                                                                     | false     |
 | reactions        | List<[[Reaction]]> | Reactions received by the given message from users                                             | false     |
 | username         | String             | Username of the the user, who submitted the message                                            | false     |
-| firstName        | String             | First name of the the user, who submitted the message                                          | true      |
-| lastName         | String             | Last name of the the user, who submitted the message                                           | true      |
+| firstname        | String             | First name of the the user, who submitted the message                                          | true      |
+| lastname         | String             | Last name of the the user, who submitted the message                                           | true      |
 | thumbnail        | String             | Link to user's avatar, who submitted the message                                               | true      |
 | draft            | String             | Unsent string by user, autosaved for further use (only exists in parent messages)              | true      |
 
@@ -31,11 +30,8 @@ _Note: either userId or appId should be present_
 | hash   | int    | Pseudo unique hashCode of the message. See the calculation formula below                       |
 | sender | String | Human readable string, either user's firstname + lastname or username (if firstname is absent) |
   
-
-TODO figure out how to remove appID
-
 _Note:_
-**hash** field is calulated as the sum properties of the following fields:
+**hash** field is calulated as the sum of properties of the following fields:
 - hashCode of id
 - hashCode of content.originalStr
 - sum of hashCodes of names of each reaction in reactions field
