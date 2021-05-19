@@ -20,7 +20,7 @@ Thus the same model is used for messages everywhere.
 | lastname         | String             | Last name of the the user, who submitted the message                                            | true      |
 | thumbnail        | String             | Link to user's avatar, who submitted the message                                                | true      |
 | draft            | String             | Unsent string by user, autosaved for further use (only exists in parent messages)               | true      |
-| _isRead          | int                | binary value (int for easy storage in sqlite), indicates whether message is read by user or not | true      |
+| _isRead          | int                | binary value (int for easy storage in sqlite), indicates whether message is read by user or not, 1 by default | false      |
 
 
 _Note: either userId or appId should be present_
