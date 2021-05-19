@@ -16,8 +16,8 @@ Thus the same model is used for messages everywhere.
 | content          | [[MessageContent]] | The content of the message                                                                     | false     |
 | reactions        | List<[[Reaction]]> | Reactions received by the given message from users                                             | false     |
 | username         | String             | Username of the the user, who submitted the message                                            | false     |
-| firstName        | String             | First name of the the user, who submitted the message                                          | true      |
-| lastName         | String             | Last name of the the user, who submitted the message                                           | true      |
+| firstname        | String             | First name of the the user, who submitted the message                                          | true      |
+| lastname         | String             | Last name of the the user, who submitted the message                                           | true      |
 | thumbnail        | String             | Link to user's avatar, who submitted the message                                               | true      |
 
 
