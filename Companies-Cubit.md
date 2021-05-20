@@ -3,7 +3,7 @@ For now company management happens on console side, so this cubit is pretty simp
 What it does:
 - Fetch the list of available companies
 - Manage companies selection
-- Update [[Globals Cubit]] after selection
+- Update [[Globals]] instance after selection
 
 After companies selection, [[Workspaces Cubit]] and [[Directs Cubit]], should update their states respectively
 
