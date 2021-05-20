@@ -5,6 +5,6 @@ What it does:
 - Manage companies selection
 - Update [[Globals]] instance after selection
 
-After companies selection, [[Workspaces Cubit]] and [[Directs Cubit]], should update their states respectively
+After companies selection, [[Workspaces Cubit]] and [[Channels Cubit]] (responsible for direct messages), should update their states respectively
 
 Also, it should be possible to switch company programmatically, most common case being user click on notification.
