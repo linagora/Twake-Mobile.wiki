@@ -6,6 +6,8 @@ It's implemented as a class with a few static methods:
 - insert - create a new entry in given table (replace if exists)
 - multiInsert - create multiple entries in a given table (replace those which exist)
 - select - query entries from given table, which satisfy given criteria
+- first - light wrapper around select method, which returns the first element from result set
+- rawSelect - last resort method, if you need to make complex query (with joins for ex.)
 
 List of available tables:
 - user_account
@@ -38,4 +40,14 @@ entry in **Table** enum.
     ```dart
     await Storage.select(Table.company, where: "id = ?", whereArgs: ["id1"]);
     await Storage.select(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    ```
+4. first
+    ```dart
+    await Storage.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    ```
+5. rawSelect
+    ```dart
+    await Storage.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
     ```
