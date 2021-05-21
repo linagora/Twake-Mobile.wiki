@@ -26,7 +26,7 @@ entry in **Table** enum.
 1. insert
     ```dart
     final company = Company(id: "id", name: "name", logo: "http://logo.com");
-    await Storage.instance.insert(Table.company, company);
+    await StorageService.instance.insert(Table.company, company);
     ```
 2. multiInsert
     ```dart
