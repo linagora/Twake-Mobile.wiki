@@ -1,7 +1,7 @@
-## Models: User Account
+## Models: Account
 The model contains all the information about user (any user, not just the app user).
 
-**List of fields in User Account model:**
+**List of fields in Account model:**
 | Field name | Field type | Field description                                                 | Nullable? |
 |------------|------------|-------------------------------------------------------------------|-----------|
 | id         | String     | User's unique identifier                                          | false     |
