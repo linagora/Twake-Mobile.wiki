@@ -11,7 +11,7 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | Channels        | Synchronization, Workspaces          | [[Channels Cubit]]        |
 | Messages        | Synchronization, Channels            | [[Messages Cubit]]        |
 | Threads         | Synchronization, Messages            | [[Threads Cubit]]         |
-| File Upload     | _                                    | [[File Upload Cubit]]     |
+| File            | _                                    | [[File Cubit]]            |
 | Mentions        | _                                    | [[Mentions Cubit]]        |
 | Navigator       | Synchronization                      | [[Navigator Cubit]]       |
 | Badges          | _                                    | [[Badges Cubit]]          |
@@ -20,11 +20,11 @@ New state management is proposed to be rewritten entirely using Cubits, thus eli
 | Model              | Used by cubits                                                                      |
 |--------------------|-------------------------------------------------------------------------------------|
 | [[Authentication]] | [[Authentication Cubit]]                                                            |
-| [[User Account]]   | [[Account Cubit]], [[Messages Cubit]], [[Threads Cubit]], [[Mentions Cubit]]        |
+| [[Account]]        | [[Account Cubit]], [[Messages Cubit]], [[Threads Cubit]], [[Mentions Cubit]]        |
 | [[Company]]        | [[Companies Cubit]]                                                                 |
 | [[Workspace]]      | [[Workspaces Cubit]]                                                                |
 | [[Channel]]        | [[Channels Cubit]]                                                                  |
 | [[Message]]        | [[Messages Cubit]], [[Threads Cubit]]                                               |
 | [[Globals]]        | Globally accessible                                                                 |
-| [[File]]           | [[File Upload Cubit]]                                                               |
+| [[File]]           | [[File Cubit]]                                                               |
 
