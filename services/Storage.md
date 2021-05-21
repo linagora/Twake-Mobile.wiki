@@ -26,7 +26,7 @@ entry in **Table** enum.
 1. insert
     ```dart
     final company = Company(id: "id", name: "name", logo: "http://logo.com");
-    await Storage.insert(Table.company, company);
+    await Storage.instance.insert(Table.company, company);
     ```
 2. multiInsert
     ```dart
@@ -34,20 +34,20 @@ entry in **Table** enum.
         Company(id: "id1", name: "name1", logo: "http://logo.com");
         Company(id: "id2", name: "name2", logo: "http://logo.com");
     ];
-    await Storage.multiInsert(Table.company, companies);
+    await Storage.instance.multiInsert(Table.company, companies);
     ```
 3. select
     ```dart
-    await Storage.select(Table.company, where: "id = ?", whereArgs: ["id1"]);
-    await Storage.select(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    await Storage.instance.select(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.instance.select(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
     ```
 4. first
     ```dart
-    await Storage.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
-    await Storage.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    await Storage.instance.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.instance.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
     ```
 5. rawSelect
     ```dart
-    await Storage.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
-    await Storage.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    final sql = 'SELECT u.* FROM user AS u JOIN user2workspace u2w ON u.id = u2w.user_id WHERE u2w.workspace_id = ?';
+    await Storage.instance.rawSelect(sql, args: ["id1"]);
     ```
