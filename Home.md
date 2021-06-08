@@ -1,24 +1,25 @@
 # Twake: Mobile application
 
-## Table of contents
-- [[Old state management]]
-- [[State management]]
-- [[Services]]
-- [[Miscellaneous]]
+# Table of contents
+- [State management](#state-management)
+    - [Data models](#data-models)
+    - [Cubits](#cubits)
+    - [Services](#services)
+- [Pages](#pages)
+- [Widgets](#widgets)
+- [Miscellaneous](#miscellaneous)
+
+# State management
+
+## Data models
+
+## Cubits
+
+## Services
 
 
+# Pages
 
-## Twake Mobile refactoring timeline:
-1. Data models implementation 
-2. Rewrite of database interaction layer
-3. Authentication Cubit
-4. Account Cubit
-5. Companies Cubit
-6. Workspaces Cubit
-7. Channels Cubit
-8. Messages Cubit
-9. Synchronization Cubit
-10. Navigator Cubit
-11. Badges Cubit
-12. File Upload Cubit
-13. Mentions Cubit
+# Widgets
+
+# Miscellaneous
