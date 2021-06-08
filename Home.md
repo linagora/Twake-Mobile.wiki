@@ -208,6 +208,31 @@ This model contains the information badge info: counters which are used to indic
 |--------|------|---------------------------------------------------------------------------------|
 | hash   | int  | Value which encodes the current state of the Badge: type.hashCode + id.hashCode |
 
+### Data models: Notifications
+There two types of Notifications in Twake Mobile:
+1. [FirebaseNotification](#firebasenotification) - received via Firebase Cloud Messaging service, used for notifications about new messages. In order to communicate with Firebase Cloud Messaging the application makes use of the [official plugin](https://pub.dev/packages/firebase_messaging).
+2. [LocalNotification](#localnotification) - generated locally by the application itself. The plugin used for this purpose is [Flutter local notification](https://pub.dev/packages/flutter_local_notifications)
+#### FirebaseNotification
+**Fields:**
+| Field name | Field type                                  | Field description                                                          | Nullable? |
+|------------|---------------------------------------------|----------------------------------------------------------------------------|-----------|
+| headers    | [NotificationHeaders](#notificationheaders) | The information which is displayed in notification area of the device      | false     |
+| payload    | [NotificationPayload](#notificationpayload) | The data, which is further used to retrieve the necessary message from API | false     |
+
+
+#### LocalNotification
+**Fields:**
+| Field name | Field type                                      | Field description                                                        | Nullable? |
+|------------|-------------------------------------------------|--------------------------------------------------------------------------|-----------|
+| type       | [LocalNotificationType](#localnotificationtype) | Discriminator field, used to distinguish different kinds of notification | false     |
+| payload    | Map<String, dynamic>                            | The key value store, which holds the dynamic payload, to be handle       | false     |
+
+**Getters:**
+| Getter      | Type   | Description                                                          |
+|-------------|--------|----------------------------------------------------------------------|
+| stringified | String | Convenience method to convert the model state to json encoded string |
+
+
 ### Satellite models:
 #### ChannelVisibility
 This enum describes all the possible values of that the visibility property of channel can take.
@@ -222,7 +247,7 @@ Each field of this enum is JSON serializable/deserializable.
 This a complementary model which is used to hold information about last message in a given channel.
 Also used to hold push notification data.
 
-**List of fields in Message Summary model:**
+**Fields:**
 | Field name | Field type | Field description                                                            | Nullable? |
 |------------|------------|------------------------------------------------------------------------------|-----------|
 | date       | int        | Timestamp (in milliseconds), when the last message was submitted             | false     |
@@ -282,6 +307,41 @@ This enum describes the level at which the given badge counter holds the informa
 - company (JSON value 'company')
 - workspace (JSON value 'workspace')
 - channel (JSON value 'channel')
+
+#### NotificationHeaders
+Complementary model to hold the information, which is shown on notification area
+
+**Fields:**
+| Field name | Field type | Field description         | Nullable? |
+|------------|------------|---------------------------|-----------|
+| title      | String     | Title of the notification | false     |
+| body       | String     | Content of the message    | false     |
+
+#### NotificationPayload
+Complementary model to hold the data regarding the new unread message
+
+**Fields:**
+| Field name  | Field type | Field description                                          | Nullable? |
+|-------------|------------|------------------------------------------------------------|-----------|
+| companyId   | String     | Identifier of the company where new message was received   | false     |
+| workspaceId | String     | Identifier of the workspace where new message was received | false     |
+| channelId   | String     | Identifier of the channel where new message was received   | false     |
+| threadId    | String     | Identifier of the thread where new message was received    | true      |
+| messageId   | String     | Identifier of the new message itself                       | false     |
+
+**Getters:**
+| Getter      | Type   | Description                                                          |
+|-------------|--------|----------------------------------------------------------------------|
+| stringified | String | Convenience method to convert the model state to json encoded string |
+
+#### LocalNotificationType
+This enum describes all the possible types that the local notification can be of.
+Each field of this enum is JSON serializable/deserializable.
+As the application evolves, new types might be added.
+
+**Possible values:**
+- message (JSON value 'message')
+- file (JSON value 'file')
 
 ## Cubits
 
