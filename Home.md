@@ -13,7 +13,7 @@
 State management in Twake Mobile is handled via Cubits, which in itself is a subset of the BLoC pattern. The library used for this purpose is [Flutter BLoC](https://bloclibrary.dev/#/). For the insertion of the Cubits into the widget tree, the application makes use of the [GetX library](https://pub.dev/packages/get).
 
 ## Data models
-All the data the application works with is defined in data models, so everything is typed as much as pussible, with minimal amount of dynamic data types. There are top level models (for describing entities) and also there's satellite models to represent nested data structures.
+All the data the application works with is defined in data models, so everything is typed as much as possible, with minimal amount of dynamic data types. There are top level models (for describing entities) and also there's satellite models to represent nested data structures.
 
 ### Data models: Authentication
 The model contains only JWToken pair and their expiration timestamps. It's used to hold the current (most recent JWToken pair), which in turn is used in Twake API requests.
@@ -101,7 +101,7 @@ while direct channels belong to particular company.
 | membersCount | int  | Amount of members in given channel                                                                                                |
 | hash         | int  | A unique value, which encodes the state of given channel, found by: name.hashCode + icon.hashCode + lastActivity + members.length |
 
-### Models: Message
+### Data models: Message
 The model contains all the information regarding a single message, 
 message is agnostic of the fact where it was submitted: public, private, direct channel or in a thread. 
 Thus the same model is used for messages everywhere. 
@@ -176,7 +176,7 @@ be available in local storage, otherwise the instance should be initialized befo
 All the fields of the singleton instance should be kept up to date by other cubits, and the class itself is
 responsible for backing up all the changes to local storage
 
-## Data models: File
+### Data models: File
 This model contains the information about files, either uploaded or the ones that can be downloaded.
 
 **Fields:**
@@ -187,6 +187,26 @@ This model contains the information about files, either uploaded or the ones tha
 | preview    | String     | Relative link to preview image of the file      | true      |
 | download   | String     | Relative link to download the file              | false     |
 | size       | int        | The size of the file in bytes                   | false     |
+
+### Data models: Badge
+This model contains the information badge info: counters which are used to indicate the amount of unread messages on each level of hierarchy (company/workspace/channel)
+
+**Fields:**
+| Field name | Field type              | Field description                                    | Nullable? |
+|------------|-------------------------|------------------------------------------------------|-----------|
+| type       | [BadgeType](#badgetype) | Level of hierarchy the counter belongs to            | false     |
+| id         | String                  | Identifier of the entity on that level of hierarchy  | false     |
+| count      | int                     | The number of unread messages, that given entity has | false     |
+
+**Methods:**
+| Method name | Arguments                               | Return type | Description                                                                |
+|-------------|-----------------------------------------|-------------|----------------------------------------------------------------------------|
+| matches     | [BadgeType](#badgetype) type, String id | bool        | Returns true if the given Badge has its type and id equal to the arguments |
+
+**Getters:**
+| Getter | Type | Description                                                                     |
+|--------|------|---------------------------------------------------------------------------------|
+| hash   | int  | Value which encodes the current state of the Badge: type.hashCode + id.hashCode |
 
 ### Satellite models:
 #### ChannelVisibility
@@ -255,6 +275,13 @@ Each field of this enum is JSON serializable/deserializable.
 - commons (JSON value 'commons')
 - directs (JSON value 'directs')
 
+#### BadgeType
+This enum describes the level at which the given badge counter holds the information about
+
+**Possible values:**
+- company (JSON value 'company')
+- workspace (JSON value 'workspace')
+- channel (JSON value 'channel')
 
 ## Cubits
 
