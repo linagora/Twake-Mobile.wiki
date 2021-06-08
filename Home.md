@@ -232,6 +232,15 @@ There two types of Notifications in Twake Mobile:
 |-------------|--------|----------------------------------------------------------------------|
 | stringified | String | Convenience method to convert the model state to json encoded string |
 
+### Data models: SocketIO
+This section describes all the socketIO related data models which are received via socketIO channel, which is the primary way the application can be kept in realtime sync with the Twake server. 
+
+#### SocketIOEvent
+**Fields:**
+| Field name | Field type                  | Field description                                                             | Nullable? |
+|------------|-----------------------------|-------------------------------------------------------------------------------|-----------|
+| name       | String                      | Name of the socketIO room, from which the event was received                  | false     |
+| data       | [MessageData](#messagedata) | Payload of the event, which contains the data, regarding the modified message | false     |
 
 ### Satellite models:
 #### ChannelVisibility
@@ -266,6 +275,7 @@ Example JSON:
     "text": "some text"
 }
 ```
+
 #### MessageContent
 This is a complementary model used to hold the content of the message which is composed of 2 parts:
 1. The string input by the user
@@ -342,6 +352,23 @@ As the application evolves, new types might be added.
 **Possible values:**
 - message (JSON value 'message')
 - file (JSON value 'file')
+
+#### MessageData
+Complementary model to hold the data regarding the updated message, which is sent over socketIO channel.
+
+**Fields:**
+| Field name | Field type                      | Field description                                       | Nullable? |
+|------------|---------------------------------|---------------------------------------------------------|-----------|
+| action     | [IOEventAction](#ioeventaction) | Describes what action was performed on the message      | false     |
+| threadId   | String                          | Identifier of the thread where the message was modified | false     |
+| messageId  | String                          | Identifier of the modified message itself               | false     |
+
+#### IOEventAction
+Enum, which describes all the possible actions which can be performed over the message (socketIO channel specific)
+
+**Possible values:**
+- remove (JSON value 'remove')
+- update (JSON value 'update')
 
 ## Cubits
 
