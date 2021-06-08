@@ -1,7 +1,7 @@
 # Twake: Mobile application
 
 # Table of contents
-- [State management](#state-management)
+- [Statemanagement](#state-management)
     - [Data models](#data-models)
     - [Cubits](#cubits)
     - [Services](#services)
@@ -10,8 +10,251 @@
 - [Miscellaneous](#miscellaneous)
 
 # State management
+State management in Twake Mobile is handled via Cubits, which in itself is a subset of the BLoC pattern. The library used for this purpose is [Flutter BLoC](https://bloclibrary.dev/#/). For the insertion of the Cubits into the widget tree, the application makes use of the [GetX library](https://pub.dev/packages/get).
 
 ## Data models
+All the data the application works with is defined in data models, so everything is typed as much as pussible, with minimal amount of dynamic data types. There are top level models (for describing entities) and also there's satellite models to represent nested data structures.
+
+### Data models: Authentication
+The model contains only JWToken pair and their expiration timestamps. It's used to hold the current (most recent JWToken pair), which in turn is used in Twake API requests.
+
+**Fields:**
+| Field name        | Field type | Field description                                                 | Nullable? |
+|-------------------|------------|-------------------------------------------------------------------|-----------|
+| token             | String     | Main JWToken used to authenticate user with Twake backend         | false     |
+| refreshToken      | String     | Token used to get a new JWToken after the current one has expired | false     |
+| expiration        | int        | Timestamp, when main token expires                                | false     |
+| refreshExpiration | int        | Timestamp, when refresh token expires                             | false     |
+
+### Data models: Account
+The model contains all the information about user (any user, not just the app user).
+
+**Fields:**
+| Field name   | Field type | Field description                                                 | Nullable? |
+|--------------|------------|-------------------------------------------------------------------|-----------|
+| id           | String     | User's unique identifier                                          | false     |
+| email        | String     | User's registered email                                           | false     |
+| firstname    | String     | User's first name                                                 | true      |
+| lastname     | String     | User's last name                                                  | true      |
+| username     | String     | Username used in mentions                                         | false     |
+| thumbnail    | String     | Link to network resource from which user's avatar can be obtained | true      |
+| consoleId    | String     | User's identifier in Twake Console management system              | true      |
+| statusIcon   | String     | Emoji code used as user's status icon                             | true      |
+| status       | String     | Text describing user's current status                             | true      |
+| language     | String     | User's preferred locale                                           | true      |
+| lastActivity | int        | Last timestamp when user had some online activity                 | false     |
+
+### Data models: Company
+The model contains all the information about a particular company, of which app user might have many.
+
+**Fields:**
+| Field name        | Field type | Field description                                          | Nullable? |
+|-------------------|------------|------------------------------------------------------------|-----------|
+| id                | String     | UUID like company's unique identifier                      | false     |
+| name              | String     | Human readable name given to company                       | false     |
+| logo              | String     | Link to network resource which points to logo image        | true      |
+| totalMembers      | int        | Number of collaborators invited to this company            | false     |
+| selectedWorkspace | String     | Identifier of the last selected workspace in company       | true      |
+| permissions       | <String>[] | Permissions granted to app user to make changes in company | false     |
+
+### Data models: Workspace
+The model contains all the information about a particular workspace, there could be many workspaces in single company.
+
+**List of fields in Workspace model:**
+| Field name      | Field type | Field description                                                                  | Nullable? |
+|-----------------|------------|------------------------------------------------------------------------------------|-----------|
+| id              | String     | UUID like workspace's unique identifier                                            | false     |
+| name            | String     | Human readable name given to workspace                                             | false     |
+| logo            | String     | Link to network resource which points to logo image                                | true      |
+| companyId       | String     | Identifier of the parent company, to which workspace belongs                       | false     |
+| totalMembers    | int        | Number of collaborators invited to this workspace                                  | false     |
+| userLastAccess  | int        | Timestamp value (in milliseconds), when the user last accessed the given workspace | false     |
+| permissions     | <String>[] | Permissions granted to app user to make changes in given workspace                 | false     |
+
+### Data models: Channel
+The model contains all the information about a channel (public/private/direct), 
+public and private channels belong to particular workspace, 
+while direct channels belong to particular company.
+
+**Fields**
+| Field name     | Field type                              | Field description                                                                   | Nullable? |
+|----------------|-----------------------------------------|-------------------------------------------------------------------------------------|-----------|
+| id             | String                                  | Unique identifier of the given channel                                              | false     |
+| name           | String                                  | Human readable name of the channel                                                  | false     |
+| icon           | String                                  | Emoji short name like :emoji:, used as channel icon, direct channels don't have one | true      |
+| description    | String                                  | Human readable description of channel's purpose                                     | true      |
+| companyId      | String                                  | Unique identifier of parent company                                                 | false     |
+| workspaceId    | String                                  | Unique identifier of parent workspace, direct channels have it set to 'direct'      | false     |
+| membersCount   | int                                     | Number of members, that the channel contains                                        | false     |
+| members        | <int>[]                                 | List of members' identifiers, only direct channels have it non empty                | false     |
+| visibility     | [ChannelVisibility](#channelvisibility) | Visibility type of the channel                                                      | false     |
+| lastActivity   | int                                     | Timestamp (in milliseconds), of when the last event occured in channel              | false     |
+| lastMessage    | [MessageSummary](#messagesummary)       | The last message sent to channel                                                    | true      |
+| userLastAccess | int                                     | Timestamp value (in milliseconds), when the user last accessed the given channel    | false     |
+| draft          | String                                  | Unsent string by user, autosaved for further use                                    | true      |
+| permissions    | <String>[]                              | Permissions granted to app user to make changes in a given channel                  | false     |
+
+**Getters:**
+| Getter       | Type | Description                                                                                                                       |
+|--------------|------|-----------------------------------------------------------------------------------------------------------------------------------|
+| hasUnread    | bool | Whether userLastAccess is less than lastActivity field                                                                            |
+| membersCount | int  | Amount of members in given channel                                                                                                |
+| hash         | int  | A unique value, which encodes the state of given channel, found by: name.hashCode + icon.hashCode + lastActivity + members.length |
+
+### Models: Message
+The model contains all the information regarding a single message, 
+message is agnostic of the fact where it was submitted: public, private, direct channel or in a thread. 
+Thus the same model is used for messages everywhere. 
+
+**Fields:**
+| Field name       | Field type                         | Field description                                                                                             | Nullable? |
+|------------------|------------------------------------|---------------------------------------------------------------------------------------------------------------|-----------|
+| id               | String                             | Unique identifier of the given message                                                                        | false     |
+| threadId         | String                             | Identifier of the parent thread (if any)                                                                      | true      |
+| channelId        | String                             | Identifier of the parent channel (public/private/direct)                                                      | false     |
+| responsesCount   | int                                | Number of responses to the message (only for channel level)                                                   | false     |
+| userId           | String                             | Identifier of user, who submitted the message, might be absent, if the message was sent by bot                | false     |
+| creationDate     | int                                | Timestamp (in milliseconds), when the message was first submitted                                             | false     |
+| modificationDate | int                                | Timestamp (in milliseconds), when the message was edited, usually is the same as creationDate                 | false     |
+| content          | [MessageContent](#messagecontent)  | The content of the message                                                                                    | false     |
+| reactions        | [Reaction](#reaction)[]            | Reactions received by the given message from users                                                            | false     |
+| username         | String                             | Username of the the user, who submitted the message                                                           | false     |
+| firstname        | String                             | First name of the the user, who submitted the message                                                         | true      |
+| lastname         | String                             | Last name of the the user, who submitted the message                                                          | true      |
+| thumbnail        | String                             | Link to user's avatar, who submitted the message                                                              | true      |
+| draft            | String                             | Unsent string by user, autosaved for further use (only exists in parent messages)                             | true      |
+| _isRead          | int                                | binary value (int for easy storage in sqlite), indicates whether message is read by user or not, 1 by default | false     |
+
+
+_Note: either userId or appId should be present_
+
+**Getters:**
+| Getter | Type   | Description                                                                                    |
+|--------|--------|------------------------------------------------------------------------------------------------|
+| hash   | int    | Pseudo unique hashCode of the message. See the calculation formula below                       |
+| sender | String | Human readable string, either user's firstname + lastname or username (if firstname is absent) |
+| isRead | String | wrapper around _isRead field, _isRead > 0 ? true : false                                       |
+  
+_Another note:_
+**hash** field is calulated as the sum of properties of the following fields:
+- hashCode of id
+- hashCode of content.originalStr
+- sum of hashCodes of names of each reaction in reactions field
+- sum of count of each reaction in reactions field
+
+Example:
+```dart
+final hash = id.hashCode +
+        content.originalStr.hashCode +
+        reactions.fold(0, (acc, r) => r.name.hashCode + acc) +
+        reactions.fold(0, (acc, r) => r.count + acc);
+```
+
+### Data models: Globals 
+This class acts like big global variables storage, and keeps the following state.
+
+**List of getters/setters in Globals model:**
+| Field name         | Field type                    | Field description                                                                        | Nullable? |
+|--------------------|-------------------------------|------------------------------------------------------------------------------------------|-----------|
+| host               | String                        | Selected HOST (e.g. https://chat.twake.app)                                              | false     |
+| companyId          | String                        | Selected company id                                                                      | true      |
+| workspaceId        | String                        | Selected workspace id                                                                    | true      |
+| channelsType       | [ChannelsType](#channelstype) | Which type of channel tab is selected on main screen: direct or public/private (default) | false     |
+| channelId          | String                        | Selected channel id                                                                      | true      |
+| threadId           | String                        | Selected thread id                                                                       | true      |
+| token              | String                        | Current token to access the Twake API                                                    | false     |
+| fcmToken           | String                        | Token obtained from Firebase Cloud Messaging                                             | false     |
+| userId             | String                        | Identifier of the logged in user                                                         | false     |
+| isNetworkConnected | bool                          | Current state of network connection                                                      | false     |
+
+_Note:_
+The model should be a globally accessable singleton. 
+The class instance should be initialized before everything else,
+if the user has already logged into the app, in which case the previous state of the app should 
+be available in local storage, otherwise the instance should be initialized before login by user with default data.
+
+All the fields of the singleton instance should be kept up to date by other cubits, and the class itself is
+responsible for backing up all the changes to local storage
+
+## Data models: File
+This model contains the information about files, either uploaded or the ones that can be downloaded.
+
+**Fields:**
+| Field name | Field type | Field description                               | Nullable? |
+|------------|------------|-------------------------------------------------|-----------|
+| id         | String     | Unique identifier of the file in Twake storage  | false     |
+| name       | String     | Name of the file, as it stored in Twake storage | false     |
+| preview    | String     | Relative link to preview image of the file      | true      |
+| download   | String     | Relative link to download the file              | false     |
+| size       | int        | The size of the file in bytes                   | false     |
+
+### Satellite models:
+#### ChannelVisibility
+This enum describes all the possible values of that the visibility property of channel can take.
+Each field of this enum is JSON serializable/deserializable.
+
+**Possible values:**
+- public (JSON value 'public')
+- private (JSON value 'private')
+- direct (JSON value 'direct')
+
+#### MessageSummary
+This a complementary model which is used to hold information about last message in a given channel.
+Also used to hold push notification data.
+
+**List of fields in Message Summary model:**
+| Field name | Field type | Field description                                                            | Nullable? |
+|------------|------------|------------------------------------------------------------------------------|-----------|
+| date       | int        | Timestamp (in milliseconds), when the last message was submitted             | false     |
+| sender     | String     | Unique identifier of the user who submitted the message                      | false     |
+| senderName | String     | Human readable name of the sender, usually first name + last name            | false     |
+| title      | String     | Description of where the message was submitted (company, workspace, channel) | false     |
+| text       | String     | Text content of the message                                                  | true      |
+
+Example JSON:
+```json
+{
+    "date": 1621233242000,
+    "sender": "46a68a02-1dcc-11eb-95bd-0242ac120004",
+    "sender_name": "Firstname Lastname",
+    "title": "General in TestCompany • Analytics",
+    "text": "some text"
+}
+```
+#### MessageContent
+This is a complementary model used to hold the content of the message which is composed of 2 parts:
+1. The string input by the user
+2. Parsed structure of the input + some additional elements (e.g. attachments) 
+
+
+**Fields:**
+| Field name  | Field type    | Field description                                                             | Nullable? |
+|-------------|---------------|-------------------------------------------------------------------------------|-----------|
+| originalStr | String        | Text input by user, may be absent if the message contains only attachments    | true      |
+| prepared    | List<dynamic> | Parsed structure of the message, which is the list of Strings, Maps and Lists | false     |
+
+_Note:_ **prepared** field should be parsed by special parser which understands 
+the [syntax](https://www.notion.so/twake/Twake-Blocks-WIP-b09b4a57ee034964872a37c022cc2ff5) used by twake, 
+in order to convert it to list of [WidgetSpans](https://api.flutter.dev/flutter/widgets/WidgetSpan-class.html), for later rendering.
+
+#### Reaction
+Complementary model to hold reaction to a particular message.
+
+**Fields:**
+| Field name | Field type | Field description                                       | Nullable? |
+|------------|------------|---------------------------------------------------------|-----------|
+| name       | String     | Emoji unicode (renderable)                              | false     |
+| users      | String[]   | List of users' identifiers, who reacted with this emoji | false     |
+| count      | int        | number of users reacted with this emoji                 | false     |
+
+#### ChannelsType
+This enum describes the current tab, that is selected on main screen. Each tab lists different types of channels: either directs or public/private (commons)
+Each field of this enum is JSON serializable/deserializable.
+
+**Possible values:**
+- commons (JSON value 'commons')
+- directs (JSON value 'directs')
+
 
 ## Cubits
 
@@ -23,3 +266,4 @@
 # Widgets
 
 # Miscellaneous
+

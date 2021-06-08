@@ -1,4 +1,4 @@
-## Models: Workspace
+## Models: Authentication
 The model contains only JWToken pair and their expiration timestamps. 
 
 **List of fields in Workspace model:**
