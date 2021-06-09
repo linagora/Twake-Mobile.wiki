@@ -26,6 +26,13 @@
         - [Mentions Cubit](#mentions-cubit)
         - [File Cubit](#file-cubit)
     - [Services](#services)
+        - [Init Service](#init-service)
+        - [API Service](#api-service)
+        - [Storage Service](#storage-service)
+        - [Synchronization Service](#synchronization-service)
+        - [Push Notifications Service](#push-notifications-service)
+        - [SocketIO Service](#navigator-service)
+        - [Navigator Service](#navigator-service)
 - [Pages](#pages)
 - [Widgets](#widgets)
 - [Miscellaneous](#miscellaneous)
@@ -721,7 +728,85 @@ This cubit is responsible for keeping track of the files, that are being uploade
 | FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
 
 ## Services
+All services in application are implemented as singletons, and must be initialized at startup. They can be accessed from anywhere in the app, once initialized, and they provide all the different kinds of data access mechanisms.
 
+### Init Service
+
+### API Service
+This service is main entry point for communicating with Twake API. 
+The **ApiService** class is implemented as a Singleton and like many other singletons can be accessed via _instance_ static property. 
+
+The service is relatively simple, and acts as a very thin wrapper around Dio instance, which acts as HTTP client. The only somewhat complex logic handled by this service is done via Dio interceptors:
+1. It intercepts each request and completes the endpoint path with current host (accessed through [[Globals]] instance). After that it checks whether there's a need to add the authentication token to headers of the request, and adds one if necessary.
+2. It intercepts each error and sends error logs or messages to [Sentry](https://pub.dev/packages/sentry_flutter) service, dependind on severity of the error.
+
+### Storage Service
+Storage service provides very thin abstraction layer above sqflite package.
+Basically it only provides persistence mechanism only.
+
+It's implemented as a class with a few static methods:
+- insert - create a new entry in given table (replace if exists)
+- multiInsert - create multiple entries in a given table (replace those which exist)
+- select - query entries from given table, which satisfy given criteria
+- first - light wrapper around select method, which returns the first element from result set
+- rawSelect - last resort method, if you need to make complex query (with joins for ex.)
+
+List of available tables:
+- user_account
+- company
+- workspace
+- channel
+- message
+- globals
+
+Each of the above given table is in one to one correspondence with [[State management]] models.
+In order to reduce errors, service provides a special **Table** enum, which holds all available table names.
+If you decide to add another model, which requires persistency, then you have to also create another 
+entry in **Table** enum.
+
+**Example usage of methods:**
+1. insert
+    ```dart
+    final company = Company(id: "id", name: "name", logo: "http://logo.com");
+    await StorageService.instance.insert(Table.company, company);
+    ```
+2. multiInsert
+    ```dart
+    final companies = [
+        Company(id: "id1", name: "name1", logo: "http://logo.com");
+        Company(id: "id2", name: "name2", logo: "http://logo.com");
+    ];
+    await Storage.instance.multiInsert(Table.company, companies);
+    ```
+3. select
+    ```dart
+    await Storage.instance.select(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.instance.select(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    ```
+4. first
+    ```dart
+    await Storage.instance.first(Table.company, where: "id = ?", whereArgs: ["id1"]);
+    await Storage.instance.first(Table.company, where: "name LIKE ?", whereArgs: ["Coca-Cola"]);
+    ```
+5. rawSelect
+    ```dart
+    final sql = 'SELECT u.* FROM user AS u JOIN user2workspace u2w ON u.id = u2w.user_id WHERE u2w.workspace_id = ?';
+    await Storage.instance.rawSelect(sql, args: ["id1"]);
+    ```
+
+### Synchronization Service
+
+### Push Notifications Service
+This service moderately abstracts away the nitty-gritties of using [Firebase Messaging](https://pub.dev/packages/firebase_messaging) service and [Flutter Local Notifications Plugin](https://pub.dev/packages/flutter_local_notifications).
+
+It provides the following streams of events, that can be more conveniently handled by consumers of the service:
+1. Stream of messages from Firebase, which was received, while the application was in foreground
+2. Stream of messages from Firebase which was triggered by user click on corresponding notification, while application was in background
+3. Stream of [[LocalNotification]] messages, which was triggered by user clicks on corresponding local notifications
+
+### SocketIO Service
+
+### Navigator Service
 
 # Pages
 
