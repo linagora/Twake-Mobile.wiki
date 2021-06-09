@@ -338,7 +338,7 @@ _Channel was created in workspace:_
 |------------|-----------------------------------|--------------------------------------------------------------------|-----------|
 | key        | [ResourceAction](#resourceaction) | Path, which is used to subscribe to room                           | false     |
 | type       | [RoomType](#roomtype)             | Type of the room to subscribe to                                   | false     |
-| id         | String                            | Id of the entity, the changes of which the application listenes to | false     |
+| id         | String                            | Id of the entity, the changes of which the application listens to | false     |
 | subscribed | bool                              | Whether the room is currently subscribed to                        | false     |
 
 ### Satellite models:
@@ -546,7 +546,7 @@ What it does:
 | selectWorkspace    | String workspaceId | -                    | For the selected company update its selectedWorkspace field, for the purposes of restoring state   |
 | getSelectedCompany | -                  | [Company](#company)? | Returns selected company in case if the companies are already loaded or null otherwise             |
 
-**State:**
+**States:**
 | Name                    | Fields                                                        | Description                                                                                                  |
 |-------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
 | CompaniesInitial        | -                                                             | The initial state, set during cubit's initialization                                                         |
@@ -557,7 +557,7 @@ What it does:
 **Task that are handled by this cubit:**
 - Fetching corresponding workspaces upon company selection
 - Changing current workspace
-- Update [[Globals Cubit]] accordingly
+- Update [Globals](#globals) accordingly
 - Adding new workspaces (provided user has necessary permissions)
 - Editing workspaces (including collaborators management)
 - Removing workspace (provided user has necessary permissions)
@@ -572,12 +572,12 @@ It should be possible to switch workspace programmatically, most common case bei
 | selectWorkspace | String workspaceId                              | -                     | Update the cubit's state with the new selected workspace, also update [Globals](#globals)                            |
 | createWorkspace | String companyId, String name, String[] members | -                     | Try to create new workspace in a given company with given members, select created workspace and update cubit's state |
 
-**State:**
-| Name                     | Fields                                                            | Description                                                                                                   |
-|--------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| WorkspacesInitial        | -                                                                 | The initial state, set during cubit's initialization                                                          |
-| WorkspacesLoadInProgress | -                                                                 | State, which is emitted when the workspaces fetch has begun                                                   |
-| WorkspacesLoadSuccess    | [Workspace](#company)[] companies, [Workspace](#company) selected | State that is emitted when the workspaces has been successfully retrieved from either remote or local storage |
+**States:**
+| Name                     | Fields                                                                | Description                                                                                                   |
+|--------------------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| WorkspacesInitial        | -                                                                     | The initial state, set during cubit's initialization                                                          |
+| WorkspacesLoadInProgress | -                                                                     | State, which is emitted when the workspaces fetch has begun                                                   |
+| WorkspacesLoadSuccess    | [Workspace](#workspace)[] companies, [Workspace](#workspace) selected | State that is emitted when the workspaces has been successfully retrieved from either remote or local storage |
 
 ### Channels Cubit
 This cubit should manage everything related to channels, both public and private. 
@@ -601,9 +601,15 @@ This cubit should manage everything related to channels, both public and private
 | removeMembers           | [Channel](#channel) channel, String[] usersToRemove                                                                           | bool                  | Try to remove given users from channel's members list, if successful return true and update the cubit's state                                                      |
 | selectChannel           | String channelId                                                                                                              | -                     | Update the cubit's state with newly selected channel, and update [Globals](#globals)                                                                               |
 | clearSelection          | String channelId                                                                                                              | -                     | Update the cubit's state removing selected channel, and update [Globals](#globals)                                                                                 |
-| listenToActivityChanges | -                                                                                                                             | -                     | Launches infinite loop, that listenes to all the channel activity changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
-| listenToChannelChanges  | -                                                                                                                             | -                     | Launches infinite loop, that listenes to all the channel changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
+| listenToActivityChanges | -                                                                                                                             | -                     | Launches infinite loop, that listens to all the channel activity changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
+| listenToChannelChanges  | -                                                                                                                             | -                     | Launches infinite loop, that listens to all the channel changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
 
+**States:**
+| Name                   | Fields                                                        | Description                                                                                                  |
+|------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| ChannelsInitial        | -                                                             | The initial state, set during cubit's initialization                                                         |
+| ChannelsLoadInProgress | -                                                             | State, which is emitted when the channels fetch has begun                                                    |
+| ChannelsLoadSuccess    | [Channel](#channel)[] companies, [Channel](#channel) selected | State that is emitted when the channels has been successfully retrieved from either remote or local storage  |
 
 ### Directs Cubit
 Same as [Channels Cubit](#channels-cubit)
@@ -621,6 +627,26 @@ This cubit is one the most used ones, because it's responsible for managing mess
 - Reacting to message
 - Deleting message
 
+**Methods:**
+| Name                    | Arguments                                                                                       | Return type           | Description                                                                                                                                                                                                               |
+|-------------------------|-------------------------------------------------------------------------------------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| fetch                   | String channelId, threadId                                                                      | -                     | Fetch the messages in a given channel (and possibly filter by thread), fetch from local storage, and then try to fetch from remote.                                                                                       |
+| fetchBefore             | String threadId                                                                                 | -                     | Fetch all previous messages in a given channel (and possibly filter by thread), messages that preceed (by timestamp) the first one in current cubit's state. Fetch from local storage, and then try to fetch from remote. |
+| send                    | String originalStr, [File](#file)[] attachments, String threadId                                | -                     | Try to send the message, update the cubit's state immediately before making request to API (hoping for the best case scenario). After successful API response, update the cubit's state again with new message            |
+| edit                    | [Message](#message) message, String editedText, [File](#file)[] newAttachments, String threadId | -                     | Try to update the message's content, update the cubit's state immediately before making request to API (hoping for the best case scenario)                                                                                |
+| react                   | [Message](#message) message, String reaction                                                    | -                     | Try to update message's reaction, update the cubit's state immediately before making API request. The API request can awaited and in case of failure, the reactions can be rolled back                                    |
+| delete                  | [Message](#message) message                                                                     | -                     | Try to delete the message, update the cubit's state immediately before making API request. The API request can awaited and in case of failure, the message can be restored                                                |
+| selectThread            | String messageId                                                                                | -                     | Update [Globals](#globals) with the selected thread identifier                                                                                                                                                            |
+| clearSelectedThread     | -                                                                                               | -                     | Update [Globals](#globals) removing selectedThread identifier                                                                                                                                                             |
+| listenToMessageChanges  | -                                                                                               | -                     | Launches infinite loop, that listens to all the message related events over socketIO channel, and on receiving any event, updates the cubit's state accordingly                                                           |
+
+**States:**
+| Name                         | Fields                                                                      | Description                                                                                                                                                                   |
+|------------------------------|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| MessagesInitial              | -                                                                           | The initial state, set during cubit's initialization                                                                                                                          |
+| MessagesLoadInProgress       | -                                                                           | State, which is emitted when the messages fetch has begun                                                                                                                     |
+| MessagesBeforeLoadInProgress | [Message](#message)[] messages, int hash                                    | State that is emitted when the previous messages fetch has begun                                                                                                              |
+| MessagesLoadSuccess          | [Message](#message)[] messages, [Message](#message) parentMessage, int hash | State that is emitted when the messages has been successfully retrieved from either remote or local storage. Same state is used both for channel messages and thread messages |
 
 ### Badges Cubit
 
