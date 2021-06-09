@@ -675,6 +675,24 @@ which contain some form of mention, which user has subscribed to.
 
 
 ### Mentions Cubit
+This cubit manages the list of users, which can be mentioned in given workspace. 
+
+**Tasks performed by this cubit:**
+- It can provide that list filtered, based on the input given by user when typing the message
+- It can parse any string, find all the substring which look like mentions, and run them against the list of users in given workspace, in order to find all the ids, which then (if found) can be attached to mentions. So what it does is it complements the mentions with users ids, for the subsequent use by twacode parser.
+
+**Methods:**
+| Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
+|------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| fetch            | String search term | -           | Fetch all the user from the selected workspace filtered by the searchTerm, update the cubit's state with the result                                                                                 |
+| reset            | -                  | -           | Reset the cubit's state to initial                                                                                                                                                                  |
+| completeMentions | String messageText | String      | Parses messageText, and check whether it includes any mentions, if it finds any, it tries to substitute all the mentions with mention + userId sequence if possible. And then it returns new string |
+
+**States:**
+| Name                | Fields                        | Description                                                                                                   |
+|---------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------|
+| MentionsInitial     | -                             | The initial state, set during cubit's initialization                                                          |
+| MentionsLoadSuccess | [Account](#account)[] account | State that is emitted accounts has been successfully retrieved from local storage, which satisfies searchTerm |
 
 ### File Cubit
 
