@@ -466,6 +466,32 @@ Enum, which describes all the possible resources that can be updated over the so
 - channelActivity (JSON value 'channel_activity')
 
 ## Cubits
+For the purposes of building a reactive UI, the application makes use of various cubits, each of which is responsible for updating particular subset of data.
+
+### Authentication Cubit
+This cubit is pretty straightforward and has the following tasks to perform:
+- authenticate user
+- keep the JWTokens fresh 
+- keep the JWToken in [Globals Cubit](#globals-cubit) updated
+- logout user from system, cleaning up entire local storage
+
+**Methods:**
+| Name                | Arguments                        | Return type | Description                                                                                                                                  |
+|---------------------|----------------------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| authenticate        | String username, String password | -           | Try to authenticate with the provided credentials on Twake, update the state depending on result. On success start internal token validation |
+| checkAuthentication | -                                | -           | Try to validate token (if present in local storage), update the state depending on result. On success start internal token validation        |
+| logout              | -                                | -           | Update the state to initial, and cleanup the entire local storage                                                                            |
+
+**States:**
+| Name                             | Fields                           | Description                                                                                                         |
+|----------------------------------|----------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| AuthenticationInitial            | -                                | Initial state, which the cubit emits upon initialization                                                            |
+| AuthenticationInProgress         | -                                | State emitted, when the authentication process starts                                                               |
+| AuthenticationFailure            | String username, String password | State emitted, when authentication fails. It contains the entered username and password for user's convenience      |
+| PostAuthenticationSyncInProgress | -                                | State emitted, when the user logs in the first time, and the application starts syncing user's data from the server |
+| PostAuthenticationSyncFailed     | -                                | State emitted, when the user logs in the first time, and the data sync from twake server did not succeed            |
+| AuthenticationSuccess            | _                                | State emitted when user successfully authenticateed or he/she already had an active token pair                      |
+
 
 ## Services
 
