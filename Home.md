@@ -689,12 +689,36 @@ This cubit manages the list of users, which can be mentioned in given workspace.
 | completeMentions | String messageText | String      | Parses messageText, and check whether it includes any mentions, if it finds any, it tries to substitute all the mentions with mention + userId sequence if possible. And then it returns new string |
 
 **States:**
-| Name                | Fields                        | Description                                                                                                   |
-|---------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------|
-| MentionsInitial     | -                             | The initial state, set during cubit's initialization                                                          |
-| MentionsLoadSuccess | [Account](#account)[] account | State that is emitted accounts has been successfully retrieved from local storage, which satisfies searchTerm |
+| Name                | Fields                        | Description                                                                                                         |
+|---------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| MentionsInitial     | -                             | The initial state, set during cubit's initialization                                                                |
+| MentionsLoadSuccess | [Account](#account)[] account | State that is emitted, when accounts has been successfully retrieved from local storage, which satisfies searchTerm |
 
 ### File Cubit
+This cubit is responsible for keeping track of the files, that are being uploaded/downloaded to/from channel.
+
+**Task performed by this cubit:**
+- File upload (as multipart-form-data)
+- File download (using Dio)
+- Keeping the list of uploads before sending the message (act like an accumulator)
+
+**Methods:**
+| Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
+|------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| upload           | String path        | -           | Upload the file from the provided path to channel,  create [File](#file) based on response, add the file to accumulator and update the cubit's state accordingly                                    |
+
+| download | [File](#file) file | - | not implemented yet |
+
+**States:**
+| Name                   | Fields                                   | Description                                                                                                             |
+|------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| FileInitial            | -                                        | The initial state, set during cubit's initialization                                                                    |
+| FileUploadInProgress   | CancelToken token, String name, int size | State that is emitted when file upload starts                                                                           |
+| FileUploadFailed       | String reason                            | State that is emitted when file upload failes                                                                           |
+| FileUploadSuccess      | [File](#file)[]                          | State that is emitted when file has been successfully uploaded, contains all the files that has been uploaded so far    |
+| FileDownloadInProgress | CancelToken token, File file             | State that is emitted when file download starts                                                                         |
+| FileDownloadFailed     | String reason                            | State that is emitted when file download failes                                                                         |
+| FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
 
 ## Services
 
