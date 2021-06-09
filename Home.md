@@ -15,6 +15,7 @@
         - [SocketIO](#socketio)
         - [Satellite models](#satellite-models)
     - [Cubits](#cubits)
+        - [Authentication Cubit](#authentication-cubit)
         - [Account Cubit](#account-cubit)
         - [Companies Cubit](#companies-cubit)
         - [Workspaces Cubit](#workspaces-cubit)
@@ -527,16 +528,99 @@ This cubit is responsible for 2 main features:
 |-----------------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------|
 | AccountInitial        | -                                     | The initial state, set during cubit's initialization                                                        |
 | AccountLoadInProgress | -                                     | State, which is emitted when the account fetch has begun                                                    |
-| AccountLoadSuccess    | [Account](#account) account, int hash | State that is emitted when the account has been successfully retrieved from eithere remote or local storage |
+| AccountLoadSuccess    | [Account](#account) account, int hash | State that is emitted when the account has been successfully retrieved from either remote or local storage |
 
 
 ### Companies Cubit
+For now company management happens on console side, so this cubit is pretty simple.
+What it does:
+- Fetch the list of available companies
+- Manage companies selection
+- Update [[Globals]] instance after selection
+
+**Methods:**
+| Name               | Arguments          | Return type          | Description                                                                                        |
+|--------------------|--------------------|----------------------|----------------------------------------------------------------------------------------------------|
+| fetch              | -                  | -                    | Fetch all the user's companies, first fetch from local storage, and then try to fetch from remote. |
+| selectCompany      | String companyId   | -                    | Update the cubit's state in such a way that the currently selected company is changed              |
+| selectWorkspace    | String workspaceId | -                    | For the selected company update its selectedWorkspace field, for the purposes of restoring state   |
+| getSelectedCompany | -                  | [Company](#company)? | Returns selected company in case if the companies are already loaded or null otherwise             |
+
+**State:**
+| Name                    | Fields                                                        | Description                                                                                                  |
+|-------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| CompaniesInitial        | -                                                             | The initial state, set during cubit's initialization                                                         |
+| CompaniesLoadInProgress | -                                                             | State, which is emitted when the companies fetch has begun                                                   |
+| CompaniesLoadSuccess    | [Company](#company)[] companies, [Company](#company) selected | State that is emitted when the companies has been successfully retrieved from either remote or local storage |
 
 ### Workspaces Cubit
+**Task that are handled by this cubit:**
+- Fetching corresponding workspaces upon company selection
+- Changing current workspace
+- Update [[Globals Cubit]] accordingly
+- Adding new workspaces (provided user has necessary permissions)
+- Editing workspaces (including collaborators management)
+- Removing workspace (provided user has necessary permissions)
+
+It should be possible to switch workspace programmatically, most common case being user click on notification.
+
+**Methods:**
+| Name            | Arguments                                       | Return type           | Description                                                                                                          |
+|-----------------|-------------------------------------------------|-----------------------|----------------------------------------------------------------------------------------------------------------------|
+| fetch           | String companyId                                | -                     | Fetch all the workspaces in a given company, first fetch from local storage, and then try to fetch from remote.      |
+| fetchMembers    | String workspaceId                              | [Account](#account)[] | Fetch all the collaborators in given workspace and return them                                                       |
+| selectWorkspace | String workspaceId                              | -                     | Update the cubit's state with the new selected workspace, also update [Globals](#globals)                            |
+| createWorkspace | String companyId, String name, String[] members | -                     | Try to create new workspace in a given company with given members, select created workspace and update cubit's state |
+
+**State:**
+| Name                     | Fields                                                            | Description                                                                                                   |
+|--------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| WorkspacesInitial        | -                                                                 | The initial state, set during cubit's initialization                                                          |
+| WorkspacesLoadInProgress | -                                                                 | State, which is emitted when the workspaces fetch has begun                                                   |
+| WorkspacesLoadSuccess    | [Workspace](#company)[] companies, [Workspace](#company) selected | State that is emitted when the workspaces has been successfully retrieved from either remote or local storage |
 
 ### Channels Cubit
+This cubit should manage everything related to channels, both public and private. 
+
+**Task performed by this cubit:**
+- Fetching the list of channels after workspace selection
+- Channel selection, to open the list of messages in it
+- Channel creation (public/private)
+- Channel edition
+- Channels deletion 
+
+**Methods:**
+| Name                    | Arguments                                                                                                                     | Return type           | Description                                                                                                                                                        |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| fetch                   | String companyId, workspaceId                                                                                                 | -                     | Fetch all the channels in a given company or workspace (depending on channel type), fetch from local storage, and then try to fetch from remote.                   |
+| create                  | String name, String icon, String description, [ChannelVisibility](#channelvisibility) visibility                              | bool                  | Try to create a channel, if successful return true, and update the current selected channel in cubit's state                                                       |
+| edit                    | [Channel](#channel) channel, String name, String icon, String description, [ChannelVisibility](#channelvisibility) visibility | bool                  | Try to edit a channel, if successful return true, and update the current selected channel in cubit's state                                                         |
+| delete                  | [Channel](#channel) channel                                                                                                   | bool                  | Try to delete the channel, if successful return true, and update the current channels list in cubit's state                                                        |
+| fetchMembers            | [Channel](#channel) channel                                                                                                   | [Account](#account)[] | Fetch all the members for the given channel                                                                                                                        |
+| addMembers              | [Channel](#channel) channel, String[] usersToAdd                                                                              | bool                  | Try to add given users to channel as members, if successful return true and update the cubit's state                                                               |
+| removeMembers           | [Channel](#channel) channel, String[] usersToRemove                                                                           | bool                  | Try to remove given users from channel's members list, if successful return true and update the cubit's state                                                      |
+| selectChannel           | String channelId                                                                                                              | -                     | Update the cubit's state with newly selected channel, and update [Globals](#globals)                                                                               |
+| clearSelection          | String channelId                                                                                                              | -                     | Update the cubit's state removing selected channel, and update [Globals](#globals)                                                                                 |
+| listenToActivityChanges | -                                                                                                                             | -                     | Launches infinite loop, that listenes to all the channel activity changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
+| listenToChannelChanges  | -                                                                                                                             | -                     | Launches infinite loop, that listenes to all the channel changes over socketIO channel, and on receiving any event, updates the cubit's state accordingly |
+
+
+### Directs Cubit
+Same as [Channels Cubit](#channels-cubit)
+
+_Note:_ the socketIO streams in both cubits differ. 
 
 ### Messages Cubit
+This cubit is one the most used ones, because it's responsible for managing messages.
+
+**Task performed by Messages Cubit:**
+- Loading the list of top levele messages in channel (public/private) or direct chats. 
+- Sending new messages
+- Fetching messages on notification or socketIO event
+- Editing the message
+- Reacting to message
+- Deleting message
+
 
 ### Badges Cubit
 
