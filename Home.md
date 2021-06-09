@@ -1,9 +1,28 @@
 # Twake: Mobile application
 
 # Table of contents
-- [Statemanagement](#state-management)
+- [State management](#state-management)
     - [Data models](#data-models)
+        - [Authentication](#authentication)
+        - [Account](#account)
+        - [Company](#company)
+        - [Workspace](#workspace)
+        - [Channel](#channel)
+        - [Message](#message)
+        - [Globals](#globals)
+        - [File](#file)
+        - [Notifications](#notifications)
+        - [SocketIO](#socketio)
+        - [Satellite models](#satellite-models)
     - [Cubits](#cubits)
+        - [Account Cubit](#account-cubit)
+        - [Companies Cubit](#companies-cubit)
+        - [Workspaces Cubit](#workspaces-cubit)
+        - [Channels Cubit](#channels-cubit)
+        - [Messages Cubit](#messages-cubit)
+        - [Badges Cubit](#badges-cubit)
+        - [Mentions Cubit](#mentions-cubit)
+        - [File Cubit](#file-cubit)
     - [Services](#services)
 - [Pages](#pages)
 - [Widgets](#widgets)
@@ -15,7 +34,7 @@ State management in Twake Mobile is handled via Cubits, which in itself is a sub
 ## Data models
 All the data the application works with is defined in data models, so everything is typed as much as possible, with minimal amount of dynamic data types. There are top level models (for describing entities) and also there's satellite models to represent nested data structures.
 
-### Data models: Authentication
+### Authentication
 The model contains only JWToken pair and their expiration timestamps. It's used to hold the current (most recent JWToken pair), which in turn is used in Twake API requests.
 
 **Fields:**
@@ -26,7 +45,7 @@ The model contains only JWToken pair and their expiration timestamps. It's used 
 | expiration        | int        | Timestamp, when main token expires                                | false     |
 | refreshExpiration | int        | Timestamp, when refresh token expires                             | false     |
 
-### Data models: Account
+### Account
 The model contains all the information about user (any user, not just the app user).
 
 **Fields:**
@@ -44,7 +63,7 @@ The model contains all the information about user (any user, not just the app us
 | language     | String     | User's preferred locale                                           | true      |
 | lastActivity | int        | Last timestamp when user had some online activity                 | false     |
 
-### Data models: Company
+### Company
 The model contains all the information about a particular company, of which app user might have many.
 
 **Fields:**
@@ -57,7 +76,7 @@ The model contains all the information about a particular company, of which app 
 | selectedWorkspace | String     | Identifier of the last selected workspace in company       | true      |
 | permissions       | <String>[] | Permissions granted to app user to make changes in company | false     |
 
-### Data models: Workspace
+### Workspace
 The model contains all the information about a particular workspace, there could be many workspaces in single company.
 
 **List of fields in Workspace model:**
@@ -71,7 +90,7 @@ The model contains all the information about a particular workspace, there could
 | userLastAccess  | int        | Timestamp value (in milliseconds), when the user last accessed the given workspace | false     |
 | permissions     | <String>[] | Permissions granted to app user to make changes in given workspace                 | false     |
 
-### Data models: Channel
+### Channel
 The model contains all the information about a channel (public/private/direct), 
 public and private channels belong to particular workspace, 
 while direct channels belong to particular company.
@@ -101,7 +120,7 @@ while direct channels belong to particular company.
 | membersCount | int  | Amount of members in given channel                                                                                                |
 | hash         | int  | A unique value, which encodes the state of given channel, found by: name.hashCode + icon.hashCode + lastActivity + members.length |
 
-### Data models: Message
+### Message
 The model contains all the information regarding a single message, 
 message is agnostic of the fact where it was submitted: public, private, direct channel or in a thread. 
 Thus the same model is used for messages everywhere. 
@@ -150,7 +169,7 @@ final hash = id.hashCode +
         reactions.fold(0, (acc, r) => r.count + acc);
 ```
 
-### Data models: Globals 
+### Globals 
 This class acts like big global variables storage, and keeps the following state.
 
 **List of getters/setters in Globals model:**
@@ -176,7 +195,7 @@ be available in local storage, otherwise the instance should be initialized befo
 All the fields of the singleton instance should be kept up to date by other cubits, and the class itself is
 responsible for backing up all the changes to local storage
 
-### Data models: File
+### File
 This model contains the information about files, either uploaded or the ones that can be downloaded.
 
 **Fields:**
@@ -188,7 +207,7 @@ This model contains the information about files, either uploaded or the ones tha
 | download   | String     | Relative link to download the file              | false     |
 | size       | int        | The size of the file in bytes                   | false     |
 
-### Data models: Badge
+### Badge
 This model contains the information badge info: counters which are used to indicate the amount of unread messages on each level of hierarchy (company/workspace/channel)
 
 **Fields:**
@@ -208,7 +227,7 @@ This model contains the information badge info: counters which are used to indic
 |--------|------|---------------------------------------------------------------------------------|
 | hash   | int  | Value which encodes the current state of the Badge: type.hashCode + id.hashCode |
 
-### Data models: Notifications
+### Notifications
 There two types of Notifications in Twake Mobile:
 1. [FirebaseNotification](#firebasenotification) - received via Firebase Cloud Messaging service, used for notifications about new messages. In order to communicate with Firebase Cloud Messaging the application makes use of the [official plugin](https://pub.dev/packages/firebase_messaging).
 2. [LocalNotification](#localnotification) - generated locally by the application itself. The plugin used for this purpose is [Flutter local notification](https://pub.dev/packages/flutter_local_notifications)
@@ -232,7 +251,7 @@ There two types of Notifications in Twake Mobile:
 |-------------|--------|----------------------------------------------------------------------|
 | stringified | String | Convenience method to convert the model state to json encoded string |
 
-### Data models: SocketIO
+### SocketIO
 This section describes all the socketIO related data models which are received via socketIO channel, which is the primary way the application can be kept in realtime sync with the Twake server. 
 
 #### SocketIOEvent
@@ -472,7 +491,7 @@ For the purposes of building a reactive UI, the application makes use of various
 This cubit is pretty straightforward and has the following tasks to perform:
 - authenticate user
 - keep the JWTokens fresh 
-- keep the JWToken in [Globals Cubit](#globals-cubit) updated
+- keep the JWToken in [Globals](#globals) updated
 - logout user from system, cleaning up entire local storage
 
 **Methods:**
@@ -492,6 +511,21 @@ This cubit is pretty straightforward and has the following tasks to perform:
 | PostAuthenticationSyncFailed     | -                                | State emitted, when the user logs in the first time, and the data sync from twake server did not succeed            |
 | AuthenticationSuccess            | _                                | State emitted when user successfully authenticateed or he/she already had an active token pair                      |
 
+### Account Cubit
+
+### Companies Cubit
+
+### Workspaces Cubit
+
+### Channels Cubit
+
+### Messages Cubit
+
+### Badges Cubit
+
+### Mentions Cubit
+
+### File Cubit
 
 ## Services
 
