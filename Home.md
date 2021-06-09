@@ -512,6 +512,23 @@ This cubit is pretty straightforward and has the following tasks to perform:
 | AuthenticationSuccess            | _                                | State emitted when user successfully authenticateed or he/she already had an active token pair                      |
 
 ### Account Cubit
+This cubit is responsible for 2 main features:
+1. Retrieve and save user information for the Profile screen.
+2. Fetching other users' available data for different purposes like search.
+
+**Methods:**
+| Name           | Arguments      | Return type         | Description                                                                                                                                                  |
+|----------------|----------------|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| fetch          | String? userId | -                   | Fetch the user by his id, first fetch the user from local storage, then make attempt to fetch from remote API. If userId is not provided, fetch current user |
+| fetchStateless | String userId  | [Account](#account) | Fetch the user from local storage and return it, without updating cubit's state                                                                              |
+
+**States:**
+| Name                  | Fields                                | Description                                                                                                 |
+|-----------------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| AccountInitial        | -                                     | The initial state, set during cubit's initialization                                                        |
+| AccountLoadInProgress | -                                     | State, which is emitted when the account fetch has begun                                                    |
+| AccountLoadSuccess    | [Account](#account) account, int hash | State that is emitted when the account has been successfully retrieved from eithere remote or local storage |
+
 
 ### Companies Cubit
 
