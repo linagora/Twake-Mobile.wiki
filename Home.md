@@ -11,6 +11,7 @@
         - [Message](#message)
         - [Globals](#globals)
         - [File](#file)
+        - [Badge](#badge)
         - [Notifications](#notifications)
         - [SocketIO](#socketio)
         - [Satellite models](#satellite-models)
@@ -649,6 +650,29 @@ This cubit is one the most used ones, because it's responsible for managing mess
 | MessagesLoadSuccess          | [Message](#message)[] messages, [Message](#message) parentMessage, int hash | State that is emitted when the messages has been successfully retrieved from either remote or local storage. Same state is used both for channel messages and thread messages |
 
 ### Badges Cubit
+This cubit is responsible for continious synchronization of unread messages badges, 
+which are in turn used in:
+- List of companies
+- List of workspaces
+- List of channels (public/private/direct)
+
+Those badges are basically numbers, 
+which represent the amount of unread messages, 
+which contain some form of mention, which user has subscribed to.
+
+**Methods:**
+| Name                 | Arguments | Return type | Description                                                                                                                                   |
+|----------------------|-----------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| fetch                | -         | -           | Fetch the all the badges for globally selected company, fetch from local storage, and then try to fetch from remote.                          |
+| listenToBadgeChanges | -         | -           | Launches infinite loop which listens to the socketIO events which are related to badge counter updates, and updates cubit's state accordingly |
+
+**States:**
+| Name                 | Fields                                                                      | Description                                                                                                                                                                   |
+|----------------------|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| BadgesInitial        | -                                                                           | The initial state, set during cubit's initialization                                                                                                                          |
+| BadgesLoadInProgress | -                                                                           | State, which is emitted when the badges fetch has begun                                                                                                                       |
+| BadgesLoadSuccess    | [Badge](#badge)[] badges, int hash                                          | State that is emitted when the badges has been successfully retrieved from either remote or local storage                                                                     |
+
 
 ### Mentions Cubit
 
