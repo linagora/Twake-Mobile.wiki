@@ -241,6 +241,85 @@ This section describes all the socketIO related data models which are received v
 |------------|-----------------------------|-------------------------------------------------------------------------------|-----------|
 | name       | String                      | Name of the socketIO room, from which the event was received                  | false     |
 | data       | [MessageData](#messagedata) | Payload of the event, which contains the data, regarding the modified message | false     |
+_Example:_
+```
+{
+    name: previous::channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9/messages/updates, 
+    data: {
+        client_id: system, 
+        action: update, 
+        message_id: 5828c718-b49e-11eb-8ae0-0242ac120003, 
+        thread_id: c920712e-b49d-11eb-8ed2-0242ac120003
+    }
+}
+```
+
+#### SocketIOResource
+**Fields:**
+| Field name | Field type                        | Field description                                                                | Nullable? |
+|------------|-----------------------------------|----------------------------------------------------------------------------------|-----------|
+| action     | [ResourceAction](#resourceaction) | Action that was performed on the resource                                        | false     |
+| type       | [ResourceType](#resourcetype)     | Type of the resource, depending on it, the resource field is treated accordingly | false     |
+| resource   | Map<String, dynamic>              | Data that should be updated in application                                       | false     |
+
+**Examples:**
+_Channel had some activity:_
+```
+{
+    action: updated, 
+    room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=public, 
+    type: channel_activity, 
+    path: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9, 
+    resource: {
+        company_id: ac1a0544-1dcc-11eb-bf9f-0242ac120004, 
+        workspace_id: ae6e73e8-504e-11eb-9a9c-0242ac120004, 
+        id: 2982dc0a-65aa-47ae-a13c-082b2e3cc2a9, 
+        last_activity: 1620987774000, 
+        last_message: {
+            date: 1620987774000, 
+            sender: 46a68a02-1dcc-11eb-95bd-0242ac120004, 
+            sender_name: First Last, 
+            title: 📄 ch1 in TestCompany • WS1, text: Message 2
+        }
+    }
+}
+```
+ 
+_Channel was created in workspace:_
+```
+{
+    action: saved, 
+    room: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels?type=public, 
+    type: channel, 
+    path: /companies/ac1a0544-1dcc-11eb-bf9f-0242ac120004/workspaces/ae6e73e8-504e-11eb-9a9c-0242ac120004/channels/2982dc0a-65aa-47ae-a13c-082b2e3cc2a9, 
+    resource: {
+        is_default: false, 
+        archived: false, 
+        members: [], 
+        connectors: [], 
+        last_activity: 1620987956000, 
+        company_id: ac1a0544-1dcc-11eb-bf9f-0242ac120004, 
+        workspace_id: ae6e73e8-504e-11eb-9a9c-0242ac120004, 
+        id: 2982dc0a-65aa-47ae-a13c-082b2e3cc2a9, 
+        archivation_date: 0, 
+        channel_group: , 
+        description: , 
+        icon: 📄, 
+        name: Primary channel, 
+        owner: 46a68a02-1dcc-11eb-95bd-0242ac120004, 
+        visibility: public
+    }
+}
+```
+
+#### SocketIORoom
+**Fields:**
+| Field name | Field type                        | Field description                                                  | Nullable? |
+|------------|-----------------------------------|--------------------------------------------------------------------|-----------|
+| key        | [ResourceAction](#resourceaction) | Path, which is used to subscribe to room                           | false     |
+| type       | [RoomType](#roomtype)             | Type of the room to subscribe to                                   | false     |
+| id         | String                            | Id of the entity, the changes of which the application listenes to | false     |
+| subscribed | bool                              | Whether the room is currently subscribed to                        | false     |
 
 ### Satellite models:
 #### ChannelVisibility
@@ -369,6 +448,22 @@ Enum, which describes all the possible actions which can be performed over the m
 **Possible values:**
 - remove (JSON value 'remove')
 - update (JSON value 'update')
+
+#### ResourceAction
+Enum, which describes all the possible actions which can be performed over the resource (socketIO channel specific)
+
+**Possible values:**
+- updated (JSON value 'updated')
+- saved (JSON value 'saved')
+- deleted (JSON value 'deleted')
+
+#### ResourceType
+Enum, which describes all the possible resources that can be updated over the socketIO channel
+
+**Possible values:**
+- channel (JSON value 'channel')
+- channelMember (JSON value 'channel_member')
+- channelActivity (JSON value 'channel_activity')
 
 ## Cubits
 
