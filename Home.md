@@ -38,13 +38,22 @@
 - [Miscellaneous](#miscellaneous)
 
 # State management
-State management in Twake Mobile is handled via Cubits, which in itself is a subset of the BLoC pattern. The library used for this purpose is [Flutter BLoC](https://bloclibrary.dev/#/). For the insertion of the Cubits into the widget tree, the application makes use of the [GetX library](https://pub.dev/packages/get).
+State management in Twake Mobile is handled via Cubits, which in itself is a
+subset of the BLoC pattern. The library used for this purpose is [Flutter
+BLoC](https://bloclibrary.dev/#/). For the insertion of the Cubits into the
+widget tree, the application makes use of the [GetX
+library](https://pub.dev/packages/get).
 
 ## Data models
-All the data the application works with is defined in data models, so everything is typed as much as possible, with minimal amount of dynamic data types. There are top level models (for describing entities) and also there's satellite models to represent nested data structures.
+All the data the application works with is defined in data models, so
+everything is typed as much as possible, with minimal amount of dynamic data
+types. There are top level models (for describing entities) and also there's
+satellite models to represent nested data structures.
 
 ### Authentication
-The model contains only JWToken pair and their expiration timestamps. It's used to hold the current (most recent JWToken pair), which in turn is used in Twake API requests.
+The model contains only JWToken pair and their expiration timestamps. It's used
+to hold the current (most recent JWToken pair), which in turn is used in Twake
+API requests.
 
 **Fields:**
 | Field name        | Field type | Field description                                                 | Nullable? |
@@ -55,7 +64,8 @@ The model contains only JWToken pair and their expiration timestamps. It's used 
 | refreshExpiration | int        | Timestamp, when refresh token expires                             | false     |
 
 ### Account
-The model contains all the information about user (any user, not just the app user).
+The model contains all the information about user (any user, not just the app
+user).
 
 **Fields:**
 | Field name   | Field type | Field description                                                 | Nullable? |
@@ -73,7 +83,8 @@ The model contains all the information about user (any user, not just the app us
 | lastActivity | int        | Last timestamp when user had some online activity                 | false     |
 
 ### Company
-The model contains all the information about a particular company, of which app user might have many.
+The model contains all the information about a particular company, of which app
+user might have many.
 
 **Fields:**
 | Field name        | Field type | Field description                                          | Nullable? |
@@ -86,7 +97,8 @@ The model contains all the information about a particular company, of which app 
 | permissions       | <String>[] | Permissions granted to app user to make changes in company | false     |
 
 ### Workspace
-The model contains all the information about a particular workspace, there could be many workspaces in single company.
+The model contains all the information about a particular workspace, there
+could be many workspaces in single company.
 
 **List of fields in Workspace model:**
 | Field name      | Field type | Field description                                                                  | Nullable? |
@@ -130,9 +142,9 @@ while direct channels belong to particular company.
 | hash         | int  | A unique value, which encodes the state of given channel, found by: name.hashCode + icon.hashCode + lastActivity + members.length |
 
 ### Message
-The model contains all the information regarding a single message, 
-message is agnostic of the fact where it was submitted: public, private, direct channel or in a thread. 
-Thus the same model is used for messages everywhere. 
+The model contains all the information regarding a single message, message is
+agnostic of the fact where it was submitted: public, private, direct channel or
+in a thread.  Thus the same model is used for messages everywhere. 
 
 **Fields:**
 | Field name       | Field type                         | Field description                                                                                             | Nullable? |
@@ -196,16 +208,19 @@ This class acts like big global variables storage, and keeps the following state
 | isNetworkConnected | bool                          | Current state of network connection                                                      | false     |
 
 _Note:_
-The model should be a globally accessable singleton. 
-The class instance should be initialized before everything else,
-if the user has already logged into the app, in which case the previous state of the app should 
-be available in local storage, otherwise the instance should be initialized before login by user with default data.
+The model should be a globally accessable singleton.  The class instance should
+be initialized before everything else, if the user has already logged into the
+app, in which case the previous state of the app should be available in local
+storage, otherwise the instance should be initialized before login by user with
+default data.
 
-All the fields of the singleton instance should be kept up to date by other cubits, and the class itself is
-responsible for backing up all the changes to local storage
+All the fields of the singleton instance should be kept up to date by other
+cubits, and the class itself is responsible for backing up all the changes to
+local storage
 
 ### File
-This model contains the information about files, either uploaded or the ones that can be downloaded.
+This model contains the information about files, either uploaded or the ones
+that can be downloaded.
 
 **Fields:**
 | Field name | Field type | Field description                               | Nullable? |
@@ -217,7 +232,9 @@ This model contains the information about files, either uploaded or the ones tha
 | size       | int        | The size of the file in bytes                   | false     |
 
 ### Badge
-This model contains the information badge info: counters which are used to indicate the amount of unread messages on each level of hierarchy (company/workspace/channel)
+This model contains the information badge info: counters which are used to
+indicate the amount of unread messages on each level of hierarchy
+(company/workspace/channel)
 
 **Fields:**
 | Field name | Field type              | Field description                                    | Nullable? |
@@ -238,8 +255,15 @@ This model contains the information badge info: counters which are used to indic
 
 ### Notifications
 There two types of Notifications in Twake Mobile:
-1. [FirebaseNotification](#firebasenotification) - received via Firebase Cloud Messaging service, used for notifications about new messages. In order to communicate with Firebase Cloud Messaging the application makes use of the [official plugin](https://pub.dev/packages/firebase_messaging).
-2. [LocalNotification](#localnotification) - generated locally by the application itself. The plugin used for this purpose is [Flutter local notification](https://pub.dev/packages/flutter_local_notifications)
+1. [FirebaseNotification](#firebasenotification) - received via Firebase Cloud
+   Messaging service, used for notifications about new messages. In order to
+   communicate with Firebase Cloud Messaging the application makes use of the
+   [official plugin](https://pub.dev/packages/firebase_messaging).
+2. [LocalNotification](#localnotification) - generated locally by the
+   application itself. The plugin used for this purpose is [Flutter local
+   notification](https://pub.dev/packages/flutter_local_notifications)
+
+
 #### FirebaseNotification
 **Fields:**
 | Field name | Field type                                  | Field description                                                          | Nullable? |
@@ -261,7 +285,9 @@ There two types of Notifications in Twake Mobile:
 | stringified | String | Convenience method to convert the model state to json encoded string |
 
 ### SocketIO
-This section describes all the socketIO related data models which are received via socketIO channel, which is the primary way the application can be kept in realtime sync with the Twake server. 
+This section describes all the socketIO related data models which are received
+via socketIO channel, which is the primary way the application can be kept in
+realtime sync with the Twake server. 
 
 #### SocketIOEvent
 **Fields:**
@@ -351,8 +377,8 @@ _Channel was created in workspace:_
 
 ### Satellite models:
 #### ChannelVisibility
-This enum describes all the possible values of that the visibility property of channel can take.
-Each field of this enum is JSON serializable/deserializable.
+This enum describes all the possible values of that the visibility property of
+channel can take.  Each field of this enum is JSON serializable/deserializable.
 
 **Possible values:**
 - public (JSON value 'public')
@@ -360,8 +386,8 @@ Each field of this enum is JSON serializable/deserializable.
 - direct (JSON value 'direct')
 
 #### MessageSummary
-This a complementary model which is used to hold information about last message in a given channel.
-Also used to hold push notification data.
+This a complementary model which is used to hold information about last message
+in a given channel.  Also used to hold push notification data.
 
 **Fields:**
 | Field name | Field type | Field description                                                            | Nullable? |
@@ -410,7 +436,8 @@ Complementary model to hold reaction to a particular message.
 | count      | int        | number of users reacted with this emoji                 | false     |
 
 #### ChannelsType
-This enum describes the current tab, that is selected on main screen. Each tab lists different types of channels: either directs or public/private (commons)
+This enum describes the current tab, that is selected on main screen. Each tab
+lists different types of channels: either directs or public/private (commons)
 Each field of this enum is JSON serializable/deserializable.
 
 **Possible values:**
@@ -418,7 +445,8 @@ Each field of this enum is JSON serializable/deserializable.
 - directs (JSON value 'directs')
 
 #### BadgeType
-This enum describes the level at which the given badge counter holds the information about
+This enum describes the level at which the given badge counter holds the
+information about
 
 **Possible values:**
 - company (JSON value 'company')
@@ -426,7 +454,8 @@ This enum describes the level at which the given badge counter holds the informa
 - channel (JSON value 'channel')
 
 #### NotificationHeaders
-Complementary model to hold the information, which is shown on notification area
+Complementary model to hold the information, which is shown on notification
+area
 
 **Fields:**
 | Field name | Field type | Field description         | Nullable? |
@@ -452,16 +481,17 @@ Complementary model to hold the data regarding the new unread message
 | stringified | String | Convenience method to convert the model state to json encoded string |
 
 #### LocalNotificationType
-This enum describes all the possible types that the local notification can be of.
-Each field of this enum is JSON serializable/deserializable.
-As the application evolves, new types might be added.
+This enum describes all the possible types that the local notification can be
+of.  Each field of this enum is JSON serializable/deserializable.  As the
+application evolves, new types might be added.
 
 **Possible values:**
 - message (JSON value 'message')
 - file (JSON value 'file')
 
 #### MessageData
-Complementary model to hold the data regarding the updated message, which is sent over socketIO channel.
+Complementary model to hold the data regarding the updated message, which is
+sent over socketIO channel.
 
 **Fields:**
 | Field name | Field type                      | Field description                                       | Nullable? |
@@ -471,14 +501,16 @@ Complementary model to hold the data regarding the updated message, which is sen
 | messageId  | String                          | Identifier of the modified message itself               | false     |
 
 #### IOEventAction
-Enum, which describes all the possible actions which can be performed over the message (socketIO channel specific)
+Enum, which describes all the possible actions which can be performed over the
+message (socketIO channel specific)
 
 **Possible values:**
 - remove (JSON value 'remove')
 - update (JSON value 'update')
 
 #### ResourceAction
-Enum, which describes all the possible actions which can be performed over the resource (socketIO channel specific)
+Enum, which describes all the possible actions which can be performed over the
+resource (socketIO channel specific)
 
 **Possible values:**
 - updated (JSON value 'updated')
@@ -486,7 +518,8 @@ Enum, which describes all the possible actions which can be performed over the r
 - deleted (JSON value 'deleted')
 
 #### ResourceType
-Enum, which describes all the possible resources that can be updated over the socketIO channel
+Enum, which describes all the possible resources that can be updated over the
+socketIO channel
 
 **Possible values:**
 - channel (JSON value 'channel')
@@ -494,7 +527,9 @@ Enum, which describes all the possible resources that can be updated over the so
 - channelActivity (JSON value 'channel_activity')
 
 ## Cubits
-For the purposes of building a reactive UI, the application makes use of various cubits, each of which is responsible for updating particular subset of data.
+For the purposes of building a reactive UI, the application makes use of
+various cubits, each of which is responsible for updating particular subset of
+data.
 
 ### Authentication Cubit
 This cubit is pretty straightforward and has the following tasks to perform:
@@ -682,11 +717,17 @@ which contain some form of mention, which user has subscribed to.
 
 
 ### Mentions Cubit
-This cubit manages the list of users, which can be mentioned in given workspace. 
+This cubit manages the list of users, which can be mentioned in given
+workspace. 
 
 **Tasks performed by this cubit:**
-- It can provide that list filtered, based on the input given by user when typing the message
-- It can parse any string, find all the substring which look like mentions, and run them against the list of users in given workspace, in order to find all the ids, which then (if found) can be attached to mentions. So what it does is it complements the mentions with users ids, for the subsequent use by twacode parser.
+- It can provide that list filtered, based on the input given by user when
+  typing the message
+- It can parse any string, find all the substring which look like mentions, and
+  run them against the list of users in given workspace, in order to find all
+  the ids, which then (if found) can be attached to mentions. So what it does
+  is it complements the mentions with users ids, for the subsequent use by
+  twacode parser.
 
 **Methods:**
 | Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
@@ -702,7 +743,8 @@ This cubit manages the list of users, which can be mentioned in given workspace.
 | MentionsLoadSuccess | [Account](#account)[] account | State that is emitted, when accounts has been successfully retrieved from local storage, which satisfies searchTerm |
 
 ### File Cubit
-This cubit is responsible for keeping track of the files, that are being uploaded/downloaded to/from channel.
+This cubit is responsible for keeping track of the files, that are being
+uploaded/downloaded to/from channel.
 
 **Task performed by this cubit:**
 - File upload (as multipart-form-data)
@@ -728,17 +770,28 @@ This cubit is responsible for keeping track of the files, that are being uploade
 | FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
 
 ## Services
-All services in application are implemented as singletons, and must be initialized at startup. They can be accessed from anywhere in the app, once initialized, and they provide all the different kinds of data access mechanisms.
+All services in application are implemented as singletons, and must be
+initialized at startup. They can be accessed from anywhere in the app, once
+initialized, and they provide all the different kinds of data access
+mechanisms.
 
 ### Init Service
 
 ### API Service
-This service is main entry point for communicating with Twake API. 
-The **ApiService** class is implemented as a Singleton and like many other singletons can be accessed via _instance_ static property. 
+This service is main entry point for communicating with Twake API.  The
+**ApiService** class is implemented as a Singleton and like many other
+singletons can be accessed via _instance_ static property. 
 
-The service is relatively simple, and acts as a very thin wrapper around Dio instance, which acts as HTTP client. The only somewhat complex logic handled by this service is done via Dio interceptors:
-1. It intercepts each request and completes the endpoint path with current host (accessed through [[Globals]] instance). After that it checks whether there's a need to add the authentication token to headers of the request, and adds one if necessary.
-2. It intercepts each error and sends error logs or messages to [Sentry](https://pub.dev/packages/sentry_flutter) service, dependind on severity of the error.
+The service is relatively simple, and acts as a very thin wrapper around Dio
+instance, which acts as HTTP client. The only somewhat complex logic handled by
+this service is done via Dio interceptors:
+1. It intercepts each request and completes the endpoint path with current host
+   (accessed through [[Globals]] instance). After that it checks whether
+   there's a need to add the authentication token to headers of the request,
+   and adds one if necessary.
+2. It intercepts each error and sends error logs or messages to
+   [Sentry](https://pub.dev/packages/sentry_flutter) service, dependind on
+   severity of the error.
 
 ### Storage Service
 Storage service provides very thin abstraction layer above sqflite package.
@@ -752,16 +805,20 @@ It's implemented as a class with a few static methods:
 - rawSelect - last resort method, if you need to make complex query (with joins for ex.)
 
 List of available tables:
-- user_account
+- authentication
+- account
+- account2workspace (for relations between account and workspace)
 - company
 - workspace
 - channel
 - message
+- badge
 - globals
 
-Each of the above given table is in one to one correspondence with [[State management]] models.
-In order to reduce errors, service provides a special **Table** enum, which holds all available table names.
-If you decide to add another model, which requires persistency, then you have to also create another 
+Each of the above given table is in one to one correspondence with [Data models](#data-models).  
+In order to reduce errors, service provides a special
+**Table** enum, which holds all available table names.  If you decide to add
+another model, which requires persistency, then you have to also create another
 entry in **Table** enum.
 
 **Example usage of methods:**
@@ -797,12 +854,35 @@ entry in **Table** enum.
 ### Synchronization Service
 
 ### Push Notifications Service
-This service moderately abstracts away the nitty-gritties of using [Firebase Messaging](https://pub.dev/packages/firebase_messaging) service and [Flutter Local Notifications Plugin](https://pub.dev/packages/flutter_local_notifications).
+This service moderately abstracts away the nitty-gritties of using 
+[Firebase Messaging](https://pub.dev/packages/firebase_messaging) service and 
+[Flutter Local Notifications Plugin](https://pub.dev/packages/flutter_local_notifications).
 
-It provides the following streams of events, that can be more conveniently handled by consumers of the service:
-1. Stream of messages from Firebase, which was received, while the application was in foreground
-2. Stream of messages from Firebase which was triggered by user click on corresponding notification, while application was in background
-3. Stream of [[LocalNotification]] messages, which was triggered by user clicks on corresponding local notifications
+It provides the following streams of events, that can be more conveniently
+handled by consumers of the service:
+1. foregroundMessageStream - Stream of messages from Firebase, which was
+   received, while the application was in foreground
+2. notificationClickStream - Stream of messages from Firebase which was
+   triggered by user click on corresponding notification, while application was
+   in background
+3. localNotifications - Stream of [LocalNotification](#localNotification)
+   messages, which was triggered by user clicks on corresponding local
+   notifications
+
+The service also has a method to request all the necessary permissions, in
+order to be able to work with notifications `requestPermission`.
+
+Service provides to async getters which can be used to determine wheter the app
+has been launched via notification click:
+1. checkRemoteNotificationClick - checks for remote (firebase) notification and
+   returns notification body if present
+2. checkLocalNotificationClick - checks for local notification and returns the
+   payload if present
+
+In order to show local notification on demand, one can make use of `showLocal`
+method, which will show the notification and returns the notification's id,
+which further can be used to cancel pending notification if it's still in
+notification area via `cancelLocal` method.
 
 ### SocketIO Service
 
