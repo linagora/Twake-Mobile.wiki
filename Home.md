@@ -851,8 +851,6 @@ entry in **Table** enum.
     await Storage.instance.rawSelect(sql, args: ["id1"]);
     ```
 
-### Synchronization Service
-
 ### Push Notifications Service
 This service moderately abstracts away the nitty-gritties of using 
 [Firebase Messaging](https://pub.dev/packages/firebase_messaging) service and 
@@ -885,8 +883,50 @@ which further can be used to cancel pending notification if it's still in
 notification area via `cancelLocal` method.
 
 ### SocketIO Service
+This service is the primary and lowest level way to work with socketIO channels. 
 
-### Navigator Service
+Main functionality provided by the service is subscriptions management to socketIO rooms:
+1. subscribe - method to start listening to events in particular room
+2. unsubsribe - method to stop listening to events in particular room Navigator Service
+
+The service internally manages socketio connections health and automatically tries to reconnect
+after network loss events. Consumers of the service are responsible for resubscribing to rooms 
+after network connection loss. 
+
+Service provides two streams which can be listened to:
+1. eventStream - socketIO events that relate to message changes
+2. resourceStream - socketIO events that relate to everything else (channels, members, etc)
+
+Streams can be filtered and transformed by the consumers.
+
+### Synchronization Service
+This service is a higher level abstraction over [SocketIO Service](#sockeio-service) and [Push Notifications Service](#push-notifications-service). 
+It provides some conveniences, such as filtered socketio streams,
+autoresubscriptions, and management of foreground notifications 
+
+**Streams:**
+1. socketIODirectStream - stream of socketio resources that are related to direct chats (changing the icon, or the name)
+2. socketIODirectActivityStream - stream of socketio resources that are related to activity in direct chats (changing lastActivity)
+3. socketIOChannelStream - stream of socketio resources that are related to public or private channels 
+4. socketIOChannelActivityStream - stream of socketio resources that are related to activity in public or private channels 
+5. socketIOChannelMessageStream - stream of message related events in channels or direct chats
+6. socketIOThreadMessageStream - stream of message related events in threads (channels and direct chats alike) 
+
+**Getters:**
+1. socketIORooms - the list of available for subscription socketIO rooms, in a globally selected workspace
+
+**Methods:**
+1. foregroundMessagesCheck - launches infinite loop which listenes to push
+   notification events from firebase while the application is in the
+   foreground. Once the notification is received it's converted to
+   [LocalNotification](#local-notification) and shown to user if he/she's not already viewing the notification's channel.
+2. subscribeForChannels - convenience method to subscribe to rooms which are
+   related to channel or direct chat related changes over socketio. 
+3. subscribeToBadges - convenience method, to subscribe to badge counter changes over socketio
+4. cancelNotificationsForChannel - convenience method, to cancel (remove) all
+   the pending local notifications which are related to a given channel
+5. subscribeToMessages - subscribes to message events on socketIO channel, which occur in a given channel
+6. unsubsribeFromMessages - cancels subscribtion to message events in a given channel
 
 # Pages
 
