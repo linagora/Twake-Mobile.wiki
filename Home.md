@@ -579,7 +579,7 @@ For now company management happens on console side, so this cubit is pretty simp
 What it does:
 - Fetch the list of available companies
 - Manage companies selection
-- Update [[Globals]] instance after selection
+- Update [Globals](#globals) instance after selection
 
 **Methods:**
 | Name               | Arguments          | Return type          | Description                                                                                        |
@@ -776,6 +776,15 @@ initialized, and they provide all the different kinds of data access
 mechanisms.
 
 ### Init Service
+Main purpose of this service is to initialize other service before application
+starts and sync data with server on user's first successful login
+
+**Methods:**
+1. preAuthenticationInit - initialize all the services that the application
+   depends on, and create a [Globals](#globals) instance
+2. syncData - sequentially pull user's data from remote server and save it to
+   local storage. The method should only be called once after successful login.
+   Execution time might be long, dependind on the amount of data to sync.
 
 ### API Service
 This service is main entry point for communicating with Twake API.  The
@@ -786,7 +795,7 @@ The service is relatively simple, and acts as a very thin wrapper around Dio
 instance, which acts as HTTP client. The only somewhat complex logic handled by
 this service is done via Dio interceptors:
 1. It intercepts each request and completes the endpoint path with current host
-   (accessed through [[Globals]] instance). After that it checks whether
+   (accessed through [Globals](#globals) instance). After that it checks whether
    there's a need to add the authentication token to headers of the request,
    and adds one if necessary.
 2. It intercepts each error and sends error logs or messages to
