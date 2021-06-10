@@ -870,7 +870,7 @@ handled by consumers of the service:
 The service also has a method to request all the necessary permissions, in
 order to be able to work with notifications `requestPermission`.
 
-Service provides to async getters which can be used to determine wheter the app
+Service provides to async getters which can be used to determine whether the app
 has been launched via notification click:
 1. checkRemoteNotificationClick - checks for remote (firebase) notification and
    returns notification body if present
@@ -927,6 +927,25 @@ autoresubscriptions, and management of foreground notifications
    the pending local notifications which are related to a given channel
 5. subscribeToMessages - subscribes to message events on socketIO channel, which occur in a given channel
 6. unsubsribeFromMessages - cancels subscribtion to message events in a given channel
+
+After reacquiring network connection, service will try to resubscribe to
+channels and badge counter update on socketio channel.
+
+### Navigator Service
+This service provides mechanisms to navigate to pages and update cubits' states
+(which the pages depend on) before navigation.
+
+Upon initialization the service starts two loops, to check for notification
+clicks: one for firebase notifications, and one for local notifications, 
+and navigates accordingly if the user click occurs.
+
+**Methods:**
+1. navigateOnNotificationLaunch - method that should be called during app
+   initialization. It checks whether notification click triggered application
+   launch, and if so, navigates to appropriate page.
+2. listeneToLocals - loops over local notification click events, and performs navigation 
+3. listeneToRemote - loops over firebase notification click events, and performs navigation 
+4. navigate - heart of the service, used to navigate to required page
 
 # Pages
 
