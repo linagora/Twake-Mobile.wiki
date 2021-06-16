@@ -572,6 +572,7 @@ This cubit is responsible for 2 main features:
 | AccountInitial        | -                                     | The initial state, set during cubit's initialization                                                        |
 | AccountLoadInProgress | -                                     | State, which is emitted when the account fetch has begun                                                    |
 | AccountLoadSuccess    | [Account](#account) account, int hash | State that is emitted when the account has been successfully retrieved from either remote or local storage |
+| AccountLoadFailure | String message | State that is emitted when a failure occured while attempting to retrieve the account from remote or local data source
 
 
 ### Companies Cubit
