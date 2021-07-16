@@ -959,7 +959,7 @@ and navigates accordingly if the user click occurs.
 4. navigate - heart of the service, used to navigate to required page
 
 ## API endpoints
-**/logout** - endpoint for terminating user session in twake
+### /logout - endpoint for terminating user session in twake
 
 HTTP METHODS:
 1. POST - used to notify Twake backend to stop sending notifications to this device
@@ -969,7 +969,7 @@ POST /logout {
 }
 ```
 
-**/user** - endpoint for working with user entities
+### /user - endpoint for working with user entities
 
 HTTP METHODS:
 1. GET - get user by provided ID, if ID is not provided get user by JWT
@@ -980,7 +980,7 @@ GET /user {
 ```
 Expected result is [Account](#account) compatible data structure in JSON format
 
-**/companies** - endpoint for working with user's companies
+### /companies - endpoint for working with user's companies
 
 HTTP METHODS:
 1. GET - get the list of all user's companies
@@ -990,7 +990,7 @@ GET /companies
 
 Expected result is the list of [Company](#company) compatible data structures in JSON format
 
-**/workspaces** - endpoint for working with workspaces in a given company
+### /workspaces - endpoint for working with workspaces in a given company
 
 HTTP METHODS:
 1. GET - get the list of all workspaces in a provided company
@@ -1014,7 +1014,7 @@ POST /workspaces {
 
 Expected result is [Workspace](#workspace) compatible object in JSON format
 
-**workspaces/members/** - endpoint for working with workspace members
+### workspaces/members/ - endpoint for working with workspace members
 
 HTTP METHODS:
 1. GET - get all the members in a given workspace
@@ -1027,7 +1027,7 @@ GET /workspaces/members {
 
 Expected result is the list of [Account](#account) compatible objects in JSON format
 
-**/badges** - endpoint for working with unread message counters (aka badges)
+### /badges - endpoint for working with unread message counters (aka badges)
 
 HTTP METHODS:
 1. GET - get all the unread message counters for workspaces and channels in a given company
@@ -1039,7 +1039,7 @@ GET /badges {
 
 Expected result is the list of [Badge](#badge) compatible objects in JSON format
 
-**/channels** - endpoint for working with channel entities
+### /channels - endpoint for working with channel entities
 
 HTTP METHODS:
 1. GET - get all the channels in a given workspace/company 
@@ -1094,7 +1094,7 @@ DELETE /channels {
 
 Expected result is boolean, regarding the status of operation
 
-###**/direct** - almost exactly the same as the endpoint for channels, but this one works with direct chats
+### /direct - almost exactly the same as the endpoint for channels, but this one works with direct chats
 
 HTTP METHODS: 
 1. GET - get all the directs in a given company 
@@ -1116,7 +1116,7 @@ POST /direct {
 
 Expected result is the list of [Channel](#channel) compatible objects in JSON
 
-###**/channels/read** - helper endpoint to mark the channels as read
+### /channels/read - helper endpoint to mark the channels as read
 
 HTTP METHODS:
 1. POST - mark the channel as read, resetting unread messages counter and unread flag
@@ -1130,6 +1130,28 @@ POST /channels/read {
 
 Expected result is boolean, regarding the status of operation
 
+### /channels/members - endpoint for working with members in a channel
+
+HTTP METHODS:
+1. POST - add new members to channel
+```
+POST /channels/members {
+   "company_id": <company_id>,
+   "workspace_id": <workspace_id>,
+   "id": <channel_id>,
+   "members": <Array<string> userids>
+}
+```
+
+3. DELETE - remove given members from channel
+```
+DELETE /channels/members {
+   "company_id": <company_id>,
+   "workspace_id": <workspace_id>,
+   "id": <channel_id>,
+   "members": <Array<string> userids>
+}
+```
 
 
 # Pages
