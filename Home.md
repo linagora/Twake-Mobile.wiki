@@ -1143,13 +1143,76 @@ POST /channels/members {
 }
 ```
 
-3. DELETE - remove given members from channel
+Expected result is boolean, regarding the status of operation
+
+2. DELETE - remove given members from channel
 ```
 DELETE /channels/members {
    "company_id": <company_id>,
    "workspace_id": <workspace_id>,
    "id": <channel_id>,
    "members": <Array<string> userids>
+}
+```
+Expected result is boolean, regarding the status of operation
+
+### /messages - endpoint for working with messages in channels and threads
+
+HTTP METHODS:
+1. GET - get messages in a given channel or thread. Depending on parameters it should behave differently:
+    - if `thread_id` IS NOT passed, it should only return top level channel messages
+    - if `thread_id` IS passed, then it should return only the messages for the given thread
+    - if `id` is passed, then it should only return one single message with given id
+    - if `after_date` is passed, then it should return only messages (either top level or thread level) after the given date (if any)
+```
+GET /messages {
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id | direct>,
+    "channel_id": <channel_id>,
+    "thread_id": <thread_id>,
+    "id": <message_id>,
+    "after_date": <timestamp>,
+    "limit": <integer>
+}
+```
+
+Expected result is the list of [Message](#message) compatible objects in JSON
+
+2. POST - create new message in a given channel
+```
+POST /messages {
+      "company_id": <company_id>,
+      "workspace_id": <workspace_id>,
+      "channel_id": <channel_id>,
+      "thread_id": <thread_id>,
+      "original_str": <message input>,
+      "prepared": <JSON structure of parsed message>
+}
+```
+
+Expected result is [Message](#message) compatible JSON object
+
+3. PUT - update the contents of given message
+```
+PUT /messages {
+      "company_id": <company_id>,
+      "workspace_id": <workspace_id>,
+      "channel_id": <channel_id>,
+      "thread_id": <thread_id>,
+      "message_id": <message_id>,
+      "original_str": <message input>,
+      "prepared": <JSON structure of parsed message>
+}
+```
+
+4. DELETE - delete the given message
+```
+DELETE /messages {
+      "company_id": <company_id>,
+      "workspace_id": <workspace_id>,
+      "channel_id": <channel_id>,
+      "thread_id": <thread_id>,
+      "message_id": <message_id>
 }
 ```
 
