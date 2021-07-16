@@ -1094,6 +1094,42 @@ DELETE /channels {
 
 Expected result is boolean, regarding the status of operation
 
+###**/direct** - almost exactly the same as the endpoint for channels, but this one works with direct chats
+
+HTTP METHODS: 
+1. GET - get all the directs in a given company 
+```
+GET /direct {
+    "company_id": <company_id>,
+}
+```
+
+Expected result is the list of [Channel](#channel) compatible objects in JSON
+
+2. POST - create new direct with a given user
+```
+POST /direct {
+    "company_id": <company_id>,
+    "member": <id of user>,
+}
+```
+
+Expected result is the list of [Channel](#channel) compatible objects in JSON
+
+###**/channels/read** - helper endpoint to mark the channels as read
+
+HTTP METHODS:
+1. POST - mark the channel as read, resetting unread messages counter and unread flag
+```
+POST /channels/read {
+    "id": <channel_id>,
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>
+}
+```
+
+Expected result is boolean, regarding the status of operation
+
 
 
 # Pages
