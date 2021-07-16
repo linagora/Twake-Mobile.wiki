@@ -33,6 +33,7 @@
         - [Push Notifications Service](#push-notifications-service)
         - [SocketIO Service](#navigator-service)
         - [Navigator Service](#navigator-service)
+    - [API endpoints](#api-endpoints)
 - [Pages](#pages)
 - [Widgets](#widgets)
 - [Miscellaneous](#miscellaneous)
@@ -956,6 +957,144 @@ and navigates accordingly if the user click occurs.
 2. listeneToLocals - loops over local notification click events, and performs navigation 
 3. listeneToRemote - loops over firebase notification click events, and performs navigation 
 4. navigate - heart of the service, used to navigate to required page
+
+## API endpoints
+**/logout** - endpoint for terminating user session in twake
+
+HTTP METHODS:
+1. POST - used to notify Twake backend to stop sending notifications to this device
+```
+POST /logout {
+    "fcm_token": <fcm_token>
+}
+```
+
+**/user** - endpoint for working with user entities
+
+HTTP METHODS:
+1. GET - get user by provided ID, if ID is not provided get user by JWT
+```
+GET /user {
+    "id": <user_id>
+}
+```
+Expected result is [Account](#account) compatible data structure in JSON format
+
+**/companies** - endpoint for working with user's companies
+
+HTTP METHODS:
+1. GET - get the list of all user's companies
+```
+GET /companies
+```
+
+Expected result is the list of [Company](#company) compatible data structures in JSON format
+
+**/workspaces** - endpoint for working with workspaces in a given company
+
+HTTP METHODS:
+1. GET - get the list of all workspaces in a provided company
+```
+GET /workspaces {
+    "company_id": <company_id>
+}
+```
+
+Expected result is the list of [Workspace](#workspace) compatible data structures in JSON format
+
+2. POST - create new workspaces with provided data
+```
+POST /workspaces {
+    "company_id": <company_id>,
+    "logo": <need to provide id of uploaded file?>,
+    "name": <name>,
+    "members": <Array<string> emails>
+}
+```
+
+Expected result is [Workspace](#workspace) compatible object in JSON format
+
+**workspaces/members/** - endpoint for working with workspace members
+
+HTTP METHODS:
+1. GET - get all the members in a given workspace
+```
+GET /workspaces/members {
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>
+}
+```
+
+Expected result is the list of [Account](#account) compatible objects in JSON format
+
+**/badges** - endpoint for working with unread message counters (aka badges)
+
+HTTP METHODS:
+1. GET - get all the unread message counters for workspaces and channels in a given company
+```
+GET /badges {
+    "company_id": <company_id>
+}
+```
+
+Expected result is the list of [Badge](#badge) compatible objects in JSON format
+
+**/channels** - endpoint for working with channel entities
+
+HTTP METHODS:
+1. GET - get all the channels in a given workspace/company 
+```
+GET /channels {
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>,
+}
+```
+
+Expected result is the list of [Channel](#channel) compatible objects in JSON
+
+2. POST - create new channel with a given parameters
+```
+POST /channels {
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>,
+    "name": <name>,
+    "icon": <icon emoji>,
+    "description": <description>,
+    "members": <Array<string> ids>,
+    "visibility": <public | private>
+}
+```
+
+Expected result is [Channel](#channel) compatible object of newly created channel
+
+3. PUT - edit given channel, updating provided parameters
+```
+PUT /channels {
+    "id": <channel_id>,
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>,
+    "name": <name>,
+    "icon": <icon emoji>,
+    "description": <description>,
+    "members": <Array<string> ids>,
+    "visibility": <public | private>
+}
+```
+
+Expected result is [Channel](#channel) compatible object edited channel
+
+4. DELETE - delete given channel
+```
+DELETE /channels {
+    "id": <channel_id>,
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>
+}
+```
+
+Expected result is boolean, regarding the status of operation
+
+
 
 # Pages
 
