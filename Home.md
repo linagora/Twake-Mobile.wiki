@@ -1205,6 +1205,8 @@ PUT /messages {
 }
 ```
 
+Expected result is [Message](#message) compatible JSON object
+
 4. DELETE - delete the given message
 ```
 DELETE /messages {
@@ -1216,6 +1218,37 @@ DELETE /messages {
 }
 ```
 
+Expected result is boolean, regarding the status of operation
+
+### /reactions - endpoint for working with message reactions
+
+HTTP METHODS:
+1. POST - update the reactions list for a given message
+```
+POST /reactions {
+      "company_id": <company_id>,
+      "workspace_id": <workspace_id>,
+      "channel_id": <channel_id>,
+      "thread_id": <thread_id>,
+      "message_id": <message_id>,
+      "reaction": <emoji in unicode>,
+}
+```
+
+Expected result is boolean, regarding the status of operation
+
+### /workspaces/notifications - endpoint for getting all the socket io rooms, that can be joined in a given workspace
+
+HTTP METHODS:
+1. GET - get all the sockeio rooms in a given workspace 
+```
+GET /workspace/notifications {
+    "company_id": <company_id>,
+    "workspace_id": <workspace_id>
+}
+```
+
+Expected result is the list of [SocketIORoom](#sockeiorooms) compatible objects in JSON
 
 # Pages
 
