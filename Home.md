@@ -21,6 +21,12 @@
         - [Companies Cubit](#companies-cubit)
         - [Workspaces Cubit](#workspaces-cubit)
         - [Channels Cubit](#channels-cubit)
+            - [Add Channel Cubit](#add-channel-cubit)
+            - [Add Member Cubit](#add-member-cubit)
+            - [Channel Settings Cubit](#channel-settings-cubit)
+            - [New Direct Cubit](#new-direct-cubit)
+            - [Edit Channel Cubit](#edit-channel-cubit)
+            - [Member Management Cubit](#member-management-cubit)
         - [Messages Cubit](#messages-cubit)
         - [Badges Cubit](#badges-cubit)
         - [Mentions Cubit](#mentions-cubit)
@@ -655,6 +661,55 @@ This cubit should manage everything related to channels, both public and private
 | ChannelsInitial        | -                                                             | The initial state, set during cubit's initialization                                                         |
 | ChannelsLoadInProgress | -                                                             | State, which is emitted when the channels fetch has begun                                                    |
 | ChannelsLoadSuccess    | [Channel](#channel)[] companies, [Channel](#channel) selected | State that is emitted when the channels has been successfully retrieved from either remote or local storage  |
+
+#### Add Channel Cubit
+This cubit should manage the screen of new channel creation
+
+**Task performed by this cubit:**
+- Change channel visibility
+- Change channel icon
+- Add member to channel
+- Create new channel by calling [Channels Cubit](#channels-cubit)'s method
+
+#### Add Member Cubit
+This cubit should manage the screen adding and removing member from channel during its creation phase
+
+**Task performed by this cubit:**
+- Search members among workspace members
+- Add members to channel
+- Remove members from channel
+
+#### Channel Settings Cubit
+This cubit should manage the screen of editing channel properties
+
+**Task performed by this cubit:**
+- Change channel visibility
+- Start channel editing
+
+#### Channel Settings Cubit
+This cubit should manage the screen of editing channel properties
+
+**Task performed by this cubit:**
+- Change channel name, description, icon
+- Persist changes to backend
+
+#### Member Management Cubit
+This cubit should manage the screen of editing existing channel's members list
+
+**Task performed by this cubit:**
+- Search members among workspace members
+- Add new member to list
+- Remove member to the list
+- Persist changes to backend
+
+#### New Direct Cubit
+This cubit should manage the screen of creating new direct chat with only one user
+
+**Task performed by this cubit:**
+- Search members among workspace members to start the chat with
+- List out recent direct chats in a given company
+- Create and persist new direct chat on backend
+
 
 ### Directs Cubit
 Same as [Channels Cubit](#channels-cubit)
