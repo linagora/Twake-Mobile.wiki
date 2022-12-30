@@ -845,14 +845,11 @@ This cubit is responsible for receiving media files from the device's albums the
 **States:**
 | Name                   | Fields                                   | Description                                                                                                             |
 |------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| init            | - GalleryStateStatus galleryStateStatus,List<Uint8List> assetsList,List<AssetEntity> assetEntity,List<File> fileList, List<int> selectedFilesIndex,int selectedTab,int loadedAssetsAmount, bool isAddingDummyAssets                                     | The initial state, set during cubit's initialization                                                                    |
-| loading   | CancelToken token, String name, int size | State that is emitted when file upload starts                                                                           |
-| done       | String reason                            | State that is emitted when file upload failes                                                                           |
-| failed      | [File](#file)[]                          | State that is emitted when file has been successfully uploaded, contains all the files that has been uploaded so far    |
-| newSelect | CancelToken token, File file             | State that is emitted when file download starts                                                                         |
-| FileDownloadFailed     | String reason                            | State that is emitted when file download failes                                                                         |
-| FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
-
+| init            | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets | The initial state, set during cubit's initialization                                                                    |
+| loading   | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets | State that is emitted when assets loading                                                                        |
+| done       | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                    | State that is emitted when assets successfully loaded                                                                           |
+| failed      | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                         | State that is emitted when an error occurred during the loading process    |
+| newSelect | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets            | State that is emitted when user select a new asset
 
 ## Services
 All services in application are implemented as singletons, and must be
