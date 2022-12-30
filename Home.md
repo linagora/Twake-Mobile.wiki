@@ -828,20 +828,21 @@ uploaded/downloaded to/from channel.
 | FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
 
 ### Gallery Cubit
-This cubit is responsible for keeping track of the files, that are being
-uploaded/downloaded to/from channel.
+This cubit is responsible for receiving media files from the device's albums their display and selection 
 
 **Task performed by this cubit:**
-- File upload (as multipart-form-data)
-- File download (using Dio)
-- Keeping the list of uploads before sending the message (act like an accumulator)
+- Get Gallery Assets (photo_manager: ^)
+- Tab Change 
+- Add Files Indexes 
 
 **Methods:**
 | Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
 |------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| upload           | String path        | -           | Upload the file from the provided path to channel,  create [File](#file) based on response, add the file to accumulator and update the cubit's state accordingly                                    |
+| getGalleryAssets           | bool isGettingNewAssets   | -           | get Gallery Assets from the device's albums                                   |
 
-| download | [File](#file) file | - | not implemented yet |
+| tabChange | int tab | - | change selected Tab |
+|
+| addFileIndex | int index | - | add file index which was selected |
 
 **States:**
 | Name                   | Fields                                   | Description                                                                                                             |
