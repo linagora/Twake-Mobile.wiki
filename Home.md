@@ -838,15 +838,14 @@ This cubit is responsible for receiving media files from the device's albums the
 **Methods:**
 | Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
 |------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| getGalleryAssets           | bool isGettingNewAssets   | -           | get Gallery Assets from the device's albums                                   |
-
+| getGalleryAssets  | bool isGettingNewAssets   | -    | get Gallery Assets from the device's albums                                   
 | tabChange | int tab | - | change selected Tab |
 | addFileIndex | int index | - | add file index which was selected |
 
 **States:**
 | Name                   | Fields                                   | Description                                                                                                             |
 |------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| init            | -                                        | The initial state, set during cubit's initialization                                                                    |
+| init            | - GalleryStateStatus galleryStateStatus,List<Uint8List> assetsList,List<AssetEntity> assetEntity,List<File> fileList, List<int> selectedFilesIndex,int selectedTab,int loadedAssetsAmount, bool isAddingDummyAssets                                     | The initial state, set during cubit's initialization                                                                    |
 | loading   | CancelToken token, String name, int size | State that is emitted when file upload starts                                                                           |
 | done       | String reason                            | State that is emitted when file upload failes                                                                           |
 | failed      | [File](#file)[]                          | State that is emitted when file has been successfully uploaded, contains all the files that has been uploaded so far    |
