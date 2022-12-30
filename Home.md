@@ -32,6 +32,7 @@
         - [Mentions Cubit](#mentions-cubit)
         - [File Cubit](#file-cubit)
         - [Gallery Cubit](#gallery-cubit)
+        - [Cache in chat cubit](#Cache-in-chat-cubit)
     - [Services](#services)
         - [Init Service](#init-service)
         - [API Service](#api-service)
@@ -850,6 +851,22 @@ This cubit is responsible for receiving media files from the device's albums the
 | done       | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                    | State that is emitted when assets successfully loaded                                                                           |
 | failed      | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                         | State that is emitted when an error occurred during the loading process    |
 | newSelect | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets            | State that is emitted when user select a new asset
+
+### Cache in chat Cubit
+This сubit is responsible for caching files in channels and keeps data in the сubit state
+
+**Task performed by this cubit:**
+- Cache files 
+- Find cached file 
+- Clean cached files 
+
+**Methods:**
+| Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
+|------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| cacheFile  |  [File](#file)   | -    | add a file to cachedList                                  
+| findCachedFile | String fileId | File?| find cached file|
+| cleanCachedFiles | - | - | clean state|
+
 
 ## Services
 All services in application are implemented as singletons, and must be
