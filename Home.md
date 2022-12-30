@@ -33,6 +33,7 @@
         - [File Cubit](#file-cubit)
         - [Gallery Cubit](#gallery-cubit)
         - [Cache in chat cubit](#Cache-in-chat-cubit)
+        - [Camera cubit](#camera-cubit)
     - [Services](#services)
         - [Init Service](#init-service)
         - [API Service](#api-service)
@@ -866,6 +867,30 @@ This сubit is responsible for caching files in channels and keeps data in the �
 | cacheFile  |  [File](#file)   | -    | add a file to cachedList                                  
 | findCachedFile | String fileId | File?| find cached file|
 | cleanCachedFiles | - | - | clean state|
+
+
+### Camera cubit
+This сubit is responsible for interacting with the device's camera 
+
+**Task performed by this cubit:**
+- Select the main camera or switch it if that is needed
+- Select flash modes
+
+**Methods:**
+| Name             | Arguments          | Return type | Description                                                                                                                                                                                         |
+|------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| getCamera  | -   | -  | Get the device's camera                                   
+| cameraLensSwitch | - | - | Switches between cameras 
+| nextFlashMode | - | - | Switches between the flash 
+
+**States:**
+| Name                   | Fields                                   | Description                                                                                                             |
+|------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| init            | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets | The initial state, set during cubit's initialization                                                                    |
+| loading   | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets | State that is emitted when assets loading                                                                        |
+| done       | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                    | State that is emitted when assets successfully loaded                                                                           |
+| failed      | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets                         | State that is emitted when an error occurred during the loading process    |
+| newSelect | GalleryStateStatus galleryStateStatus, List<Uint8List> assetsList, List<AssetEntity> assetEntity, List<File> fileList, List<int> selectedFilesIndex, int selectedTab, int loadedAssetsAmount, bool isAddingDummyAssets            | State that is emitted when user select a new asset
 
 
 ## Services
