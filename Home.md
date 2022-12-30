@@ -841,17 +841,16 @@ This cubit is responsible for receiving media files from the device's albums the
 | getGalleryAssets           | bool isGettingNewAssets   | -           | get Gallery Assets from the device's albums                                   |
 
 | tabChange | int tab | - | change selected Tab |
-|
 | addFileIndex | int index | - | add file index which was selected |
 
 **States:**
 | Name                   | Fields                                   | Description                                                                                                             |
 |------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| FileInitial            | -                                        | The initial state, set during cubit's initialization                                                                    |
-| FileUploadInProgress   | CancelToken token, String name, int size | State that is emitted when file upload starts                                                                           |
-| FileUploadFailed       | String reason                            | State that is emitted when file upload failes                                                                           |
-| FileUploadSuccess      | [File](#file)[]                          | State that is emitted when file has been successfully uploaded, contains all the files that has been uploaded so far    |
-| FileDownloadInProgress | CancelToken token, File file             | State that is emitted when file download starts                                                                         |
+| init            | -                                        | The initial state, set during cubit's initialization                                                                    |
+| loading   | CancelToken token, String name, int size | State that is emitted when file upload starts                                                                           |
+| done       | String reason                            | State that is emitted when file upload failes                                                                           |
+| failed      | [File](#file)[]                          | State that is emitted when file has been successfully uploaded, contains all the files that has been uploaded so far    |
+| newSelect | CancelToken token, File file             | State that is emitted when file download starts                                                                         |
 | FileDownloadFailed     | String reason                            | State that is emitted when file download failes                                                                         |
 | FileDownloadSuccess    | String downloadPath                      | State that is emitted when file download is successfully complete, contains the path where the file has been downloaded |
 
