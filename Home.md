@@ -889,7 +889,7 @@ This сubit is responsible for interacting with the device's camera
 | init            | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch | The initial state, set during cubit's initialization                                                                    |
 | loading   | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                                                                       | State that is emitted waiting for data to be received
 | found       | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                    | State that is emitted when cameras are detected                                                                          |
-| done      | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                      | State that is emitted when the camera is initialize    |
+| done      | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                      | State that is emitted when the camera is initialized    |
 | failed | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch           | State that is emitted when initialization is failed
 
 
