@@ -887,10 +887,10 @@ This сubit is responsible for interacting with the device's camera
 | Name                   | Fields                                   | Description                                                                                                             |
 |------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | init            | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch | The initial state, set during cubit's initialization                                                                    |
-| loading   | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                                                                       |
-| found       | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                    | State that is emitted when assets successfully loaded                                                                           |
-| done      | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                      | State that is emitted when an error occurred during the loading process    |
-| failed | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch           | State that is emitted when user select a new asset
+| loading   | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                                                                       | State that is emitted waiting for data to be received
+| found       | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                    | State that is emitted when cameras are detected                                                                          |
+| done      | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch                      | State that is emitted when the camera is initialize    |
+| failed | final CameraStateStatus cameraStateStatus, final List<CameraDescription> availableCameras, final int flashMode, final bool cameraLensModeSwitch           | State that is emitted when initialization is failed
 
 
 ## Services
